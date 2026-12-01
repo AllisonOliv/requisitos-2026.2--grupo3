@@ -8,7 +8,9 @@ Entregável 3 da P2: wireframes e protótipo navegável.
 
 Treze telas navegáveis, com os dois perfis principais (estudante e equipe do NEI) e troca de perfil no cabeçalho. Cada tela exibe o identificador do caso de uso que ela realiza.
 
-O protótipo é interativo: os filtros de oportunidade filtram de fato, e a autoavaliação de elegibilidade calcula o resultado a partir dos dados informados, demonstrando a regra RN-04 — o resultado é indicativo e **não impede** o registro da candidatura.
+O protótipo é interativo: os filtros de oportunidade (país, área, modalidade, prazo e benefício) filtram de fato, e a autoavaliação de elegibilidade calcula o resultado a partir dos dados informados, demonstrando a regra RN-04 — o resultado é indicativo e **não impede** o registro da candidatura.
+
+Os critérios de elegibilidade são dados de cada oportunidade, e não constantes do protótipo: o texto exibido na tela de detalhe, os campos do formulário de autoavaliação e o cálculo do resultado são todos gerados a partir da mesma lista de critérios, de modo que oportunidades diferentes pedem informações diferentes e nunca divergem entre a tela e o cálculo (RN-02, RN-03).
 
 O mesmo protótipo está versionado aqui em [`aplicacao-navegavel/index.html`](aplicacao-navegavel/index.html): é um arquivo HTML único, sem servidor e sem dependências externas, que abre em qualquer navegador, inclusive offline.
 

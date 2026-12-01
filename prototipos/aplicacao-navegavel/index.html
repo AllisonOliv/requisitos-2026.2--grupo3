@@ -183,30 +183,68 @@ footer b{color:#fff}
 <script>
 var perfil = 'estudante';
 
+var NIVEIS = ['A1','A2','B1','B2','C1','C2'];
+var MESES = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+
+/* Os critérios de elegibilidade pertencem a cada oportunidade (RN-02, RN-03).
+   O texto exibido e a autoavaliação são gerados a partir desta mesma lista,
+   de modo que nunca divergem entre a tela de detalhe e o cálculo. */
 var VAGAS = [
   {id:1, t:'Intercâmbio Acadêmico — Universidade do Porto', pais:'Portugal', area:'Engenharias', dur:'1 semestre',
    mod:'Intercâmbio', prazo:'15/12/2026', bolsa:true, benef:'Isenção de taxas acadêmicas + auxílio mensal',
-   req:'Matrícula ativa · 30% a 70% do curso concluído · Média ≥ 7,0 · Sem reprovações',
+   crit:[{k:'mat'},{k:'pct',min:30,max:70},{k:'media',min:7.0},{k:'rep'}],
    docs:['Histórico acadêmico','Carta de motivação','Curriculum Vitae','Comprovante de matrícula']},
   {id:2, t:'Dupla Titulação — Universidad de Salamanca', pais:'Espanha', area:'Todas', dur:'2 semestres',
    mod:'Dupla titulação', prazo:'08/12/2026', bolsa:false, benef:'Diploma reconhecido nos dois países',
-   req:'Matrícula ativa · 50% a 70% do curso concluído · Média ≥ 8,0 · Espanhol nível B2',
+   crit:[{k:'mat'},{k:'pct',min:50,max:70},{k:'media',min:8.0},{k:'idioma',lang:'Espanhol',niv:'B2'}],
    docs:['Histórico acadêmico','Certificado de espanhol','Plano de estudos','Carta de recomendação']},
   {id:3, t:'Bolsa de Pesquisa — University of Coimbra', pais:'Portugal', area:'Saúde', dur:'6 meses',
    bolsa:true, mod:'Pesquisa', prazo:'20/01/2027', benef:'Bolsa mensal + seguro saúde',
-   req:'Matrícula ativa · A partir de 50% do curso · Média ≥ 7,5 · Vínculo com grupo de pesquisa',
+   crit:[{k:'mat'},{k:'pct',min:50},{k:'media',min:7.5},{k:'pesq'}],
    docs:['Histórico acadêmico','Projeto de pesquisa','Anuência do orientador']},
   {id:4, t:'Summer School — Politecnico di Milano', pais:'Itália', area:'Engenharias', dur:'4 semanas',
    mod:'Curta duração', prazo:'02/02/2027', bolsa:false, benef:'Créditos aproveitáveis',
-   req:'Matrícula ativa · Inglês nível B1', docs:['Comprovante de matrícula','Certificado de inglês']},
+   crit:[{k:'mat'},{k:'idioma',lang:'Inglês',niv:'B1'}],
+   docs:['Comprovante de matrícula','Certificado de inglês']},
   {id:5, t:'Mobilidade Virtual COIL — UNAM', pais:'México', area:'Todas', dur:'8 semanas',
    mod:'Virtual', prazo:'28/12/2026', bolsa:false, benef:'Sem custo de deslocamento',
-   req:'Matrícula ativa · Espanhol básico', docs:['Comprovante de matrícula']},
+   crit:[{k:'mat'},{k:'idioma',lang:'Espanhol',niv:'A2'}],
+   docs:['Comprovante de matrícula']},
   {id:6, t:'Estágio Internacional — Trinity College Dublin', pais:'Irlanda', area:'Tecnologia', dur:'1 semestre',
    mod:'Estágio', prazo:'10/12/2026', bolsa:true, benef:'Auxílio deslocamento + estágio remunerado',
-   req:'Matrícula ativa · 60% a 90% do curso · Média ≥ 7,0 · Inglês nível B2',
+   crit:[{k:'mat'},{k:'pct',min:60,max:90},{k:'media',min:7.0},{k:'idioma',lang:'Inglês',niv:'B2'}],
    docs:['Histórico acadêmico','Curriculum Vitae','Certificado de inglês','Carta de motivação']}
 ];
+
+function vaga(id){ return VAGAS.filter(function(x){return x.id==id})[0] }
+function n1(x){ return x.toFixed(1).replace('.',',') }
+
+/* rótulo de um critério, usado na tela de detalhe e no resultado da autoavaliação */
+function critRot(c){
+  if(c.k==='mat')    return 'Matrícula ativa';
+  if(c.k==='pct')    return c.max ? c.min+'% a '+c.max+'% do curso concluído'
+                                  : 'A partir de '+c.min+'% do curso concluído';
+  if(c.k==='media')  return 'Média geral igual ou superior a '+n1(c.min);
+  if(c.k==='rep')    return 'Ausência de reprovações';
+  if(c.k==='idioma') return c.lang+' em nível '+c.niv+' ou superior';
+  if(c.k==='pesq')   return 'Vínculo com grupo de pesquisa';
+  return '';
+}
+
+/* prazo: chave ordenável aaaa-mm e rótulo mês/ano */
+function mesChave(p){ var x=p.split('/'); return x[2]+'-'+x[1] }
+function mesRot(p){ var x=p.split('/'); return MESES[parseInt(x[1],10)-1]+'/'+x[2] }
+function opcoesPrazo(){
+  var vs=[], visto={};
+  VAGAS.forEach(function(v){
+    var k=mesChave(v.prazo);
+    if(!visto[k]){ visto[k]=1; vs.push([k, mesRot(v.prazo)]) }
+  });
+  vs.sort(function(a,b){ return a[0]<b[0] ? -1 : 1 });
+  return vs.map(function(o){
+    return '<option value="'+o[0]+'">Prazo até '+o[1]+'</option>';
+  }).join('');
+}
 
 var CANDS = [
   {id:'C-104', vaga:'Universidade do Porto', aluno:'Maria Rafaele G. de Araújo', curso:'Ciência da Computação', st:'analise', data:'18/11/2026'},
@@ -266,19 +304,20 @@ function telaLogin(){
 function telaVagas(){
   var h='<span class="cdu">CDU-01 · Consultar oportunidades internacionais</span>'+
   '<h1>Oportunidades internacionais</h1>'+
-  '<p class="sub">Acesso a mais de 140 instituições em 30 países. Filtre por país, área, modalidade e benefício (RF-01, RF-02).</p>'+
+  '<p class="sub">Acesso a mais de 140 instituições em 30 países. Filtre por país, área, modalidade, prazo e benefício (RF-01, RF-02).</p>'+
   '<div class="filtros">'+
    '<select onchange="filtrar()" id="fPais"><option value="">Todos os países</option><option>Portugal</option><option>Espanha</option><option>Itália</option><option>Irlanda</option><option>México</option></select>'+
    '<select onchange="filtrar()" id="fArea"><option value="">Todas as áreas</option><option>Engenharias</option><option>Saúde</option><option>Tecnologia</option><option>Todas</option></select>'+
    '<select onchange="filtrar()" id="fMod"><option value="">Todas as modalidades</option><option>Intercâmbio</option><option>Dupla titulação</option><option>Pesquisa</option><option>Estágio</option><option>Curta duração</option><option>Virtual</option></select>'+
+   '<select onchange="filtrar()" id="fPrazo"><option value="">Qualquer prazo</option>'+opcoesPrazo()+'</select>'+
    '<select onchange="filtrar()" id="fBolsa"><option value="">Com e sem bolsa</option><option value="s">Somente com bolsa</option></select>'+
   '</div><div class="grid" id="lista"></div>'+
   '<div class="aviso" id="vazio" style="display:none">Nenhuma oportunidade corresponde aos filtros selecionados (fluxo alternativo A2 do CDU-01).</div>';
   setTimeout(filtrar,0); return h;
 }
 function filtrar(){
-  var p=val('fPais'),a=val('fArea'),m=val('fMod'),b=val('fBolsa');
-  var r=VAGAS.filter(function(v){return (!p||v.pais===p)&&(!a||v.area===a)&&(!m||v.mod===m)&&(!b||v.bolsa)});
+  var p=val('fPais'),a=val('fArea'),m=val('fMod'),b=val('fBolsa'),z=val('fPrazo');
+  var r=VAGAS.filter(function(v){return (!p||v.pais===p)&&(!a||v.area===a)&&(!m||v.mod===m)&&(!b||v.bolsa)&&(!z||mesChave(v.prazo)<=z)});
   var el=document.getElementById('lista'); if(!el) return;
   el.innerHTML=r.map(function(v){
     return '<div class="vaga" onclick="ir(\'vaga/'+v.id+'\')">'+
@@ -291,7 +330,7 @@ function filtrar(){
 }
 
 function telaVaga(id){
-  var v=VAGAS.filter(function(x){return x.id==id})[0];
+  var v=vaga(id);
   return '<button class="voltar" onclick="ir(\'\')">&larr; Voltar às oportunidades</button>'+
   '<span class="cdu">CDU-01 · Detalhe da oportunidade</span>'+
   '<h1>'+v.t+'</h1>'+
@@ -300,8 +339,8 @@ function telaVaga(id){
    '<div class="linha"><span>Prazo de inscrição</span><b>'+v.prazo+'</b></div>'+
    '<div class="linha"><span>Benefícios</span><b>'+v.benef+'</b></div>'+
    '<div class="linha"><span>Responsável pela atualização</span><b>Equipe do NEI</b></div></div>'+
-  '<div class="card"><h3>Critérios de elegibilidade</h3>'+
-   '<p style="font-size:14px;line-height:1.75;margin:0;color:#3B4B6B">'+v.req+'</p>'+
+  '<div class="card"><h3>Critérios de elegibilidade desta oportunidade</h3>'+
+   v.crit.map(function(c){return '<div class="check"><i class="alerta">○</i><span>'+critRot(c)+'</span></div>'}).join('')+
    '<div class="aviso" style="margin-bottom:0">Os critérios pertencem a esta oportunidade e não se aplicam automaticamente a outros editais (RN-02, RN-03).</div></div>'+
   '<div class="card"><h3>Documentos exigidos</h3>'+
    v.docs.map(function(d){return '<div class="check"><i class="alerta">○</i><span>'+d+'</span></div>'}).join('')+'</div>'+
@@ -310,32 +349,57 @@ function telaVaga(id){
    '<button class="b g" onclick="ir(\'candidatura/'+v.id+'\')">Registrar candidatura</button></div>';
 }
 
+/* O formulário é montado a partir dos critérios da oportunidade escolhida:
+   oportunidades diferentes pedem campos diferentes (RN-02). */
 function telaAuto(id){
-  var v=VAGAS.filter(function(x){return x.id==id})[0];
+  var v=vaga(id);
+  var campos=v.crit.map(function(c){
+    if(c.k==='mat')
+      return '<div class="campo"><label>Situação da matrícula</label><select id="a_mat" style="width:100%"><option>Ativa</option><option>Trancada</option></select></div>';
+    if(c.k==='pct')
+      return '<div class="campo"><label>Percentual do curso concluído (%)</label><input type="number" id="a_pct" value="45" style="width:100%"></div>';
+    if(c.k==='media')
+      return '<div class="campo"><label>Média geral</label><input type="number" id="a_med" step="0.1" value="8.2" style="width:100%"></div>';
+    if(c.k==='rep')
+      return '<div class="campo"><label>Possui reprovações?</label><select id="a_rep" style="width:100%"><option>Não</option><option>Sim</option></select></div>';
+    if(c.k==='idioma')
+      return '<div class="campo"><label>Seu nível em '+c.lang+'</label><select id="a_idi" style="width:100%">'+
+        NIVEIS.map(function(n){return '<option'+(n==='B2'?' selected':'')+'>'+n+'</option>'}).join('')+'</select></div>';
+    if(c.k==='pesq')
+      return '<div class="campo"><label>Possui vínculo com grupo de pesquisa?</label><select id="a_pesq" style="width:100%"><option>Sim</option><option>Não</option></select></div>';
+    return '';
+  }).join('');
   return '<button class="voltar" onclick="ir(\'vaga/'+id+'\')">&larr; Voltar à oportunidade</button>'+
   '<span class="cdu">CDU-02 · Verificar elegibilidade inicial</span>'+
   '<h1>Autoavaliação de elegibilidade</h1>'+
-  '<p class="sub">Compare seus dados com os critérios cadastrados para <b>'+v.t+'</b>.</p>'+
-  '<div class="card" style="max-width:540px">'+
-   '<div class="campo"><label>Situação da matrícula</label><select id="a1" style="width:100%"><option>Ativa</option><option>Trancada</option></select></div>'+
-   '<div class="campo"><label>Percentual do curso concluído</label><input type="number" id="a2" value="45" style="width:100%"></div>'+
-   '<div class="campo"><label>Média geral</label><input type="number" id="a3" step="0.1" value="8.2" style="width:100%"></div>'+
-   '<div class="campo"><label>Possui reprovações?</label><select id="a4" style="width:100%"><option>Não</option><option>Sim</option></select></div>'+
-   '<button class="b" onclick="calcular()">Verificar</button></div><div id="res"></div>';
+  '<p class="sub">Compare seus dados com os <b>'+v.crit.length+' critérios cadastrados</b> para <b>'+v.t+'</b>. Outras oportunidades têm critérios próprios.</p>'+
+  '<div class="card" style="max-width:540px">'+campos+
+   '<button class="b" onclick="calcular('+id+')">Verificar</button></div><div id="res"></div>';
 }
-function calcular(){
-  var ativa=val('a1')==='Ativa', pct=parseFloat(val('a2')||0), med=parseFloat(val('a3')||0), rep=val('a4')==='Sim';
-  var itens=[['Matrícula ativa',ativa],
-    ['Curso concluído entre 30% e 70% (informado: '+pct+'%)',pct>=30&&pct<=70],
-    ['Média igual ou superior a 7,0 (informada: '+med.toFixed(1).replace('.',',')+')',med>=7],
-    ['Ausência de reprovações',!rep]];
+function calcular(id){
+  var v=vaga(id);
+  var itens=v.crit.map(function(c){
+    if(c.k==='mat'){ var st=val('a_mat');
+      return ['Matrícula ativa (informado: '+st.toLowerCase()+')', st==='Ativa'] }
+    if(c.k==='pct'){ var p=parseFloat(val('a_pct')||0);
+      return [critRot(c)+' (informado: '+p+'%)', c.max ? (p>=c.min&&p<=c.max) : (p>=c.min)] }
+    if(c.k==='media'){ var m=parseFloat(val('a_med')||0);
+      return [critRot(c)+' (informada: '+n1(m)+')', m>=c.min] }
+    if(c.k==='rep'){ var r=val('a_rep')==='Sim';
+      return ['Ausência de reprovações'+(r?' (informado: possui reprovações)':''), !r] }
+    if(c.k==='idioma'){ var n=val('a_idi');
+      return [critRot(c)+' (informado: '+n+')', NIVEIS.indexOf(n)>=NIVEIS.indexOf(c.niv)] }
+    if(c.k==='pesq'){ var g=val('a_pesq')==='Sim';
+      return ['Vínculo com grupo de pesquisa'+(g?'':' (informado: não possui)'), g] }
+    return ['',true];
+  });
   var atende=itens.every(function(i){return i[1]});
   document.getElementById('res').innerHTML='<div class="card"><h3>Resultado indicativo</h3>'+
    itens.map(function(i){return '<div class="check"><i class="'+(i[1]?'sim':'nao')+'">'+(i[1]?'✓':'✗')+'</i><span>'+i[0]+'</span></div>'}).join('')+
    (atende?'<div class="ok">Seu perfil <b>atende aos critérios cadastrados</b> para esta oportunidade.</div>'
           :'<div class="nega"><b>Seu perfil não atende a um ou mais critérios cadastrados.</b> Você ainda pode registrar sua candidatura: a análise oficial é feita pela equipe responsável.</div>')+
    '<div class="aviso">Este resultado é <b>indicativo</b> e não representa aprovação, seleção ou concessão de bolsa. A análise oficial cabe à equipe do NEI (RN-04).</div>'+
-   '<div class="acoes"><button class="b" onclick="ir(\'candidatura/1\')">Registrar candidatura mesmo assim</button>'+
+   '<div class="acoes"><button class="b" onclick="ir(\'candidatura/'+id+'\')">Registrar candidatura mesmo assim</button>'+
    '<button class="b g" onclick="ir(\'\')">Ver outras oportunidades</button></div></div>';
 }
 
@@ -466,14 +530,17 @@ function telaNeiOp(){
   '<div class="card">'+
    '<div class="campo"><label>Título da oportunidade</label><input type="text" style="width:100%" placeholder="Intercâmbio Acadêmico — ..."></div>'+
    '<div class="campo" style="display:flex;gap:13px;flex-wrap:wrap">'+
-    '<div style="flex:1;min-width:160px"><label>Instituição parceira</label><select style="width:100%"><option>Universidade do Porto</option><option>Universidad de Salamanca</option><option>Trinity College Dublin</option></select></div>'+
+    '<div style="flex:1;min-width:160px"><label>Instituição parceira (convênio vigente)</label><select style="width:100%"><option>Universidade do Porto — convênio até 2029</option><option>Universidad de Salamanca — convênio até 2028</option><option>Trinity College Dublin — convênio até 2027</option></select></div>'+
     '<div style="flex:1;min-width:130px"><label>Modalidade</label><select style="width:100%"><option>Intercâmbio</option><option>Dupla titulação</option><option>Pesquisa</option><option>Estágio</option></select></div>'+
     '<div style="flex:1;min-width:130px"><label>Prazo final</label><input type="text" value="15/12/2026" style="width:100%"></div></div>'+
-   '<div class="campo"><label>Critérios de elegibilidade desta oportunidade</label><textarea rows="2" style="width:100%">Matrícula ativa · 30% a 70% do curso concluído · Média ≥ 7,0 · Sem reprovações</textarea></div>'+
+   '<div class="campo" style="display:flex;gap:13px;flex-wrap:wrap">'+
+    '<div style="flex:1;min-width:150px"><label>Bolsa ou auxílio</label><select style="width:100%"><option>Com bolsa</option><option>Sem bolsa</option></select></div>'+
+    '<div style="flex:2;min-width:220px"><label>Benefícios oferecidos</label><input type="text" style="width:100%" value="Isenção de taxas acadêmicas + auxílio mensal"></div></div>'+
+   '<div class="campo"><label>Critérios de elegibilidade desta oportunidade</label><textarea rows="2" style="width:100%">Matrícula ativa · 30% a 70% do curso concluído · Média geral ≥ 7,0 · Sem reprovações</textarea></div>'+
    '<div class="campo"><label>Documentos exigidos</label><input type="text" style="width:100%" value="Histórico acadêmico; Carta de motivação; Curriculum Vitae"></div>'+
    '<div class="campo"><label>Responsável pela atualização</label><input type="text" style="width:100%" value="Equipe do NEI"></div>'+
    '<div class="acoes"><button class="b">Publicar</button><button class="b g">Salvar sem publicar</button></div>'+
-   '<div class="aviso" style="margin-bottom:0">Identificação, descrição, modalidade, destino, prazo e responsável pela atualização são obrigatórios antes da publicação (RN-01). Os critérios ficam associados a esta oportunidade e não se aplicam a outros editais (RN-02).</div></div>';
+   '<div class="aviso" style="margin-bottom:0">Identificação, descrição, modalidade, destino, prazo e responsável pela atualização são obrigatórios antes da publicação (RN-01). Os critérios ficam associados a esta oportunidade e não se aplicam a outros editais (RN-02). O vínculo com convênios e bolsas é mantido pelo CDU-06 e só pode ser criado ou alterado por usuário autorizado (RN-14).</div></div>';
 }
 
 function telaRel(){
