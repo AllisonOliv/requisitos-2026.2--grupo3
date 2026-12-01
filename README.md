@@ -69,7 +69,7 @@ Evidência documental (EV)  →  Necessidade (NEC)  →  Funcionalidade (F)
                                     ↘  História de usuário (US)
 ```
 
-A verificação dessa cadeia está em [docs/12-revisao-consistencia.md](docs/12-revisao-consistencia.md): onze regras objetivas aplicadas sobre todos os artefatos, sem inconsistências remanescentes.
+A verificação dessa cadeia está em [docs/12-revisao-consistencia.md](docs/12-revisao-consistencia.md): treze regras objetivas aplicadas sobre todos os artefatos, sem inconsistências remanescentes.
 
 ---
 
