@@ -4,98 +4,180 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ConectaGlobal — Protótipo Navegável</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
+/* ==========================================================================
+   PALETA INSTITUCIONAL — extraída do site da DRI/NEI (unifor.br/dri/inicial)
+   ========================================================================== */
 :root{
-  --azul:#1D4E89; --azul2:#2E6FB7; --claro:#EAF2FF; --verde:#1F7A54; --verdeC:#E9F7EF;
-  --laranja:#C77B20; --laranjaC:#FFF4E3; --cinza:#64748B; --borda:#D7DEE8; --fundo:#F6F8FB;
-  --txt:#16202E; --branco:#fff;
+  --azul:#033DC3;        /* azul principal: barra superior, rodapé */
+  --navy:#141C69;        /* pílula do menu, cards escuros */
+  --navy-fundo:#0A154C;  /* navy profundo */
+  --azul-claro:#3A97FC;  /* destaques e títulos de seção */
+  --laranja:#C2670B;     /* ação principal — mesmo papel do botão do site */
+  --laranja-claro:#E07B14;
+
+  --fundo:#F2F5FB;       /* superfície de trabalho */
+  --branco:#FFFFFF;
+  --borda:#D4DCEC;
+  --txt:#13203A;
+  --txt-suave:#5A6A86;
+
+  --ok:#1E7A4D;   --ok-bg:#E6F4EC;
+  --alerta:#B5610C; --alerta-bg:#FDF1E2;
+  --erro:#B3261E; --erro-bg:#FDECEA;
+  --info-bg:#E7EFFD;
 }
 *{box-sizing:border-box}
-body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--fundo);color:var(--txt)}
-header{background:var(--azul);color:#fff;padding:0 20px;display:flex;align-items:center;gap:22px;flex-wrap:wrap;min-height:60px}
-header .marca{font-weight:700;font-size:18px;letter-spacing:.2px}
-header .marca span{opacity:.75;font-weight:400;font-size:13px;margin-left:8px}
-nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
-nav a{color:#D9E6F7;text-decoration:none;padding:8px 13px;border-radius:7px;font-size:14px}
-nav a:hover{background:rgba(255,255,255,.12);color:#fff}
-nav a.on{background:#fff;color:var(--azul);font-weight:600}
-.perfil{background:rgba(255,255,255,.14);border-radius:8px;padding:5px 8px;display:flex;gap:4px;align-items:center;font-size:13px}
-.perfil button{background:none;border:0;color:#D9E6F7;cursor:pointer;padding:4px 9px;border-radius:6px;font-size:13px;font-family:inherit}
-.perfil button.on{background:#fff;color:var(--azul);font-weight:600}
-main{max-width:1060px;margin:0 auto;padding:26px 20px 70px}
-.cdu{display:inline-block;background:var(--claro);color:var(--azul);border:1px solid #BCD3F0;border-radius:999px;padding:3px 11px;font-size:12px;font-weight:600;margin-bottom:12px}
-h1{font-size:25px;margin:6px 0 6px}
-.sub{color:var(--cinza);font-size:14.5px;margin:0 0 22px;line-height:1.5}
-.card{background:#fff;border:1px solid var(--borda);border-radius:12px;padding:20px;margin-bottom:16px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
-.vaga{background:#fff;border:1px solid var(--borda);border-radius:12px;padding:17px;cursor:pointer;transition:.12s}
-.vaga:hover{border-color:var(--azul2);box-shadow:0 3px 14px rgba(29,78,137,.12);transform:translateY(-2px)}
-.vaga h3{margin:0 0 6px;font-size:16px;color:var(--azul)}
-.meta{color:var(--cinza);font-size:13px;margin:3px 0}
-.tags{margin-top:11px;display:flex;gap:6px;flex-wrap:wrap}
-.tag{font-size:11.5px;background:var(--fundo);border:1px solid var(--borda);border-radius:5px;padding:3px 8px;color:#41506B}
-.tag.bolsa{background:var(--verdeC);border-color:#A9DCC2;color:var(--verde);font-weight:600}
-.filtros{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
-select,input[type=text],input[type=number],textarea{font-family:inherit;font-size:14px;padding:9px 11px;border:1px solid var(--borda);border-radius:8px;background:#fff;color:var(--txt)}
-label{display:block;font-size:13px;font-weight:600;margin:0 0 5px;color:#35435C}
-.campo{margin-bottom:14px}
-button.b{background:var(--azul);color:#fff;border:0;border-radius:8px;padding:11px 20px;font-size:14.5px;font-weight:600;cursor:pointer;font-family:inherit}
-button.b:hover{background:var(--azul2)}
+body{margin:0;background:var(--fundo);color:var(--txt);
+  font-family:'Open Sans','Segoe UI',Arial,sans-serif;font-size:15px;line-height:1.5}
+
+/* ---------- Cabeçalho ---------- */
+header{background:var(--azul);color:#fff}
+.topo{max-width:1180px;margin:0 auto;padding:13px 22px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.marca{display:flex;align-items:center;gap:13px;text-decoration:none;color:#fff}
+.marca svg.logo-unifor{flex:none;height:40px;width:auto}
+.marca .divisor{width:1px;height:34px;background:rgba(255,255,255,.34);flex:none}
+.marca .nome{display:block}
+.marca b{font-size:18.5px;font-weight:800;letter-spacing:.2px;display:block;line-height:1.15;text-transform:none}
+.marca .nome span{font-size:11px;opacity:.82;letter-spacing:.5px;text-transform:uppercase}
+/* >>> SLOT DO LOGO OFICIAL: troque o bloco .lockup pelo <img> do logo negativo <<< */
+.lockup{margin-left:14px;padding-left:15px;border-left:1px solid rgba(255,255,255,.3);
+  font-size:11.5px;line-height:1.35;opacity:.9}
+.perfil{margin-left:auto;background:rgba(255,255,255,.14);border-radius:9px;padding:4px;display:flex;gap:3px}
+.perfil button{background:none;border:0;color:#DCE7FA;cursor:pointer;padding:6px 13px;border-radius:7px;
+  font:600 13px 'Open Sans',Arial,sans-serif}
+.perfil button.on{background:#fff;color:var(--azul)}
+
+/* ---------- Menu ---------- */
+.barra{background:var(--azul);padding:0 22px 16px}
+nav{max-width:1180px;margin:0 auto;background:var(--navy);border-radius:999px;padding:6px;
+  display:flex;gap:3px;flex-wrap:wrap}
+nav a{color:#C3D1F0;text-decoration:none;padding:9px 19px;border-radius:999px;font-size:13.5px;font-weight:600}
+nav a:hover{background:rgba(255,255,255,.1);color:#fff}
+nav a.on{background:#fff;color:var(--navy)}
+
+main{max-width:1180px;margin:0 auto;padding:26px 22px 60px}
+
+/* ---------- Tipografia ---------- */
+h1{font-size:26px;font-weight:800;margin:8px 0 6px;letter-spacing:-.2px}
+.cdu{display:inline-block;background:var(--info-bg);color:var(--azul);border:1px solid #BFD3F8;
+  border-radius:999px;padding:3px 12px;font-size:11.5px;font-weight:700;letter-spacing:.3px}
+.sub{color:var(--txt-suave);font-size:14.5px;margin:0 0 22px;max-width:860px}
+h3{font-size:16px;font-weight:700;margin:0 0 12px}
+
+/* ---------- Blocos ---------- */
+.card{background:var(--branco);border:1px solid var(--borda);border-radius:14px;padding:21px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:15px}
+.vaga{background:var(--branco);border:1px solid var(--borda);border-radius:14px;padding:19px;cursor:pointer;
+  transition:.13s;border-top:4px solid var(--azul-claro)}
+.vaga:hover{border-color:var(--azul);box-shadow:0 6px 20px rgba(3,61,195,.14);transform:translateY(-3px)}
+.vaga h3{color:var(--navy);margin-bottom:7px;font-size:16px}
+.meta{color:var(--txt-suave);font-size:13px;margin:3px 0}
+.tags{margin-top:12px;display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:11.5px;background:var(--fundo);border:1px solid var(--borda);border-radius:6px;padding:3px 9px;color:#44557A;font-weight:600}
+.tag.bolsa{background:var(--ok-bg);border-color:#A9D8BE;color:var(--ok)}
+
+/* ---------- Formulário ---------- */
+.filtros{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+select,input[type=text],input[type=number],textarea{font-family:inherit;font-size:14px;padding:10px 12px;
+  border:1px solid var(--borda);border-radius:9px;background:#fff;color:var(--txt)}
+select:focus,input:focus,textarea:focus{outline:2px solid var(--azul-claro);outline-offset:1px}
+label{display:block;font-size:12.5px;font-weight:700;margin:0 0 5px;color:#3B4B6B}
+.campo{margin-bottom:15px}
+button.b{background:var(--laranja);color:#fff;border:0;border-radius:9px;padding:11px 21px;
+  font:700 14.5px 'Open Sans',Arial,sans-serif;cursor:pointer}
+button.b:hover{background:var(--laranja-claro)}
 button.g{background:#fff;color:var(--azul);border:1.5px solid var(--azul)}
-button.g:hover{background:var(--claro)}
-button.mini{padding:6px 12px;font-size:13px}
-table{width:100%;border-collapse:collapse;font-size:14px}
-th{text-align:left;font-size:12.5px;text-transform:uppercase;letter-spacing:.4px;color:var(--cinza);border-bottom:2px solid var(--borda);padding:9px 8px}
-td{padding:11px 8px;border-bottom:1px solid #EDF1F6}
-tr:last-child td{border-bottom:0}
-.st{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px}
-.st.rascunho{background:#EEF1F5;color:#5A6880}
-.st.enviada{background:var(--claro);color:var(--azul)}
-.st.analise{background:var(--laranjaC);color:var(--laranja)}
-.st.pend{background:#FDE8E8;color:#B3261E}
-.st.aprov{background:var(--verdeC);color:var(--verde)}
-.aviso{background:#FFFDF0;border:1px solid #E3CE7A;border-left:4px solid #C9A227;border-radius:9px;padding:13px 15px;font-size:13.5px;color:#5B4708;margin:14px 0;line-height:1.55}
-.ok{background:var(--verdeC);border:1px solid #A9DCC2;border-left:4px solid var(--verde);border-radius:9px;padding:13px 15px;font-size:14px;color:#14532D;margin:14px 0}
-.passos{display:flex;gap:0;margin-bottom:22px;flex-wrap:wrap}
-.passo{flex:1;min-width:120px;border-top:3px solid var(--borda);padding:9px 10px 0;font-size:12.5px;color:var(--cinza)}
-.passo.on{border-top-color:var(--azul);color:var(--azul);font-weight:600}
-.passo.done{border-top-color:var(--verde);color:var(--verde)}
-.linha{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #EDF1F6;font-size:14px}
-.linha:last-child{border-bottom:0}
-.linha b{font-weight:600}
-.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:13px;margin-bottom:18px}
-.kpi div{background:#fff;border:1px solid var(--borda);border-radius:11px;padding:15px}
-.kpi .n{font-size:27px;font-weight:700;color:var(--azul)}
-.kpi .l{font-size:12.5px;color:var(--cinza);margin-top:3px}
-.barra{height:9px;background:#EDF1F6;border-radius:6px;overflow:hidden;margin-top:7px}
-.barra i{display:block;height:100%;background:var(--azul2)}
+button.g:hover{background:var(--info-bg)}
+button.mini{padding:6px 13px;font-size:12.5px}
 .acoes{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
-.voltar{background:none;border:0;color:var(--azul);cursor:pointer;font-size:14px;padding:0;margin-bottom:12px;font-family:inherit}
-.check{display:flex;align-items:flex-start;gap:9px;padding:9px 0;font-size:14px;border-bottom:1px solid #EDF1F6}
+.voltar{background:none;border:0;color:var(--azul);cursor:pointer;font:600 14px 'Open Sans',Arial,sans-serif;padding:0;margin-bottom:12px}
+
+/* ---------- Tabela ---------- */
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:.5px;color:var(--txt-suave);
+  border-bottom:2px solid var(--borda);padding:10px 8px;font-weight:700}
+td{padding:12px 8px;border-bottom:1px solid #EDF1F8}
+tr:last-child td{border-bottom:0}
+
+/* ---------- Situação: cor + ponto + palavra ---------- */
+.st{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;padding:4px 11px;border-radius:999px}
+.st i{width:8px;height:8px;border-radius:50%;background:currentColor;flex:none}
+.st.rascunho{background:#EEF1F6;color:#5A6880}
+.st.enviada{background:var(--info-bg);color:var(--azul)}
+.st.analise{background:var(--alerta-bg);color:var(--alerta)}
+.st.pend{background:var(--erro-bg);color:var(--erro)}
+.st.aprov{background:var(--ok-bg);color:var(--ok)}
+
+/* ---------- Avisos ---------- */
+.aviso{background:var(--alerta-bg);border:1px solid #EBC9A0;border-left:4px solid var(--alerta);
+  border-radius:10px;padding:13px 16px;font-size:13.5px;color:#6B4210;margin:15px 0}
+.ok{background:var(--ok-bg);border:1px solid #A9D8BE;border-left:4px solid var(--ok);
+  border-radius:10px;padding:13px 16px;font-size:14px;color:#13522F;margin:15px 0}
+.nega{background:var(--erro-bg);border:1px solid #E8B4B0;border-left:4px solid var(--erro);
+  border-radius:10px;padding:13px 16px;font-size:13.5px;color:#7A1C16;margin:15px 0}
+
+/* ---------- Passos e listas ---------- */
+.passos{display:flex;margin-bottom:22px;flex-wrap:wrap}
+.passo{flex:1;min-width:120px;border-top:3px solid var(--borda);padding:9px 10px 0;font-size:12.5px;color:var(--txt-suave);font-weight:600}
+.passo.on{border-top-color:var(--azul);color:var(--azul)}
+.passo.done{border-top-color:var(--ok);color:var(--ok)}
+.linha{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #EDF1F8;font-size:14px}
+.linha:last-child{border-bottom:0}
+.check{display:flex;align-items:flex-start;gap:10px;padding:10px 0;font-size:14px;border-bottom:1px solid #EDF1F8}
 .check:last-child{border-bottom:0}
-.check i{font-style:normal;font-weight:700;width:18px}
-.check .sim{color:var(--verde)} .check .nao{color:#B3261E} .check .alerta{color:var(--laranja)}
-footer{border-top:1px solid var(--borda);background:#fff;padding:16px 20px;font-size:12.5px;color:var(--cinza);text-align:center;line-height:1.6}
-.oculto{display:none}
-@media(max-width:640px){nav{width:100%;margin-left:0}header{padding:10px 14px}}
+.check i{font-style:normal;font-weight:800;width:18px;flex:none}
+.check .sim{color:var(--ok)} .check .nao{color:var(--erro)} .check .alerta{color:var(--alerta)}
+
+/* ---------- Painel de números, no formato METAS do site ---------- */
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:18px}
+.kpi div{background:var(--navy);color:#fff;border-radius:13px;padding:19px;text-align:center}
+.kpi .n{font-size:34px;font-weight:800;line-height:1}
+.kpi .l{font-size:12.5px;color:#BFD0F2;margin-top:7px;font-style:italic}
+.barra-dado{height:10px;background:#E4EAF5;border-radius:6px;overflow:hidden;margin-top:7px}
+.barra-dado i{display:block;height:100%;background:var(--azul-claro)}
+
+footer{border-top:1px solid var(--borda);background:var(--navy);color:#C3D1F0;
+  padding:20px 22px;font-size:12.5px;text-align:center;line-height:1.7}
+footer b{color:#fff}
+@media(max-width:700px){.topo{padding:12px 15px}.barra{padding:0 15px 13px}main{padding:20px 15px 50px}
+  .lockup{display:none}nav{border-radius:14px}}
 </style>
 </head>
 <body>
 
 <header>
-  <div class="marca">ConectaGlobal <span>Protótipo navegável · Unifor 2026.2</span></div>
-  <nav id="nav"></nav>
-  <div class="perfil">
-    <button id="pEst" class="on" onclick="setPerfil('estudante')">Estudante</button>
-    <button id="pNei" onclick="setPerfil('nei')">Equipe do NEI</button>
+  <div class="topo">
+    <!-- ===================================================================
+         CABEÇALHO — para usar o logo oficial, substitua o <svg> e o <b>/<span>
+         pelo arquivo unifor-logo-horizontal-negative.svg
+         =================================================================== -->
+    <a class="marca" href="#/">
+      <svg class="logo-unifor" viewBox="0 0 120.6 51.1" role="img" aria-label="Universidade de Fortaleza">
+        <g fill="#E4F2FE"><g> <g> <g> <path d="M45.4,34.2h-6.2c0,0,0,0,0,0c1.5-2.6,2.4-5.7,2.4-9c0-3-0.7-5.8-2-8.2c0,0,0.1,0,0.1,0h5.8 c1.3,0,1.8-1.7,0.8-2.5L25.2,0.6c-1.1-0.8-2.6-0.8-3.8,0L0.6,14.5c-1.1,0.7-0.5,2.5,0.8,2.5h5.8c0,0,0.1,0,0.1,0 c-1.3,2.5-2,5.3-2,8.2c0,3.3,0.9,6.3,2.4,9c0,0,0,0,0,0H1.3c-1.3,0-1.8,1.7-0.8,2.5l20.9,13.9c1.1,0.8,2.6,0.8,3.8,0l20.9-13.9 C47.2,35.9,46.7,34.2,45.4,34.2z M28.8,36.2c-0.1,0.2-0.3,0.2-0.4,0c-0.5-2.3-2.2-4.4-5-4.4s-4.5,2.2-5,4.4c0,0.2-0.3,0.2-0.4,0 c-0.3-0.7-0.4-1.4-0.4-2.2c0-3.2,2.6-5.8,5.8-5.8c3.2,0,5.8,2.6,5.8,5.8C29.3,34.7,29.1,35.5,28.8,36.2z M33.4,33.7 c-0.4,0.9-0.9,1.8-1.6,2.5c-0.2,0.3-0.7,0-0.5-0.3c0,0,0,0,0,0c1.4-4-0.6-8.5-4.6-10.2c-4-1.7-8.6,0.1-10.5,3.9c0,0,0,0,0,0 c-0.1,0.3-0.6,0.2-0.6-0.2c0.1-1,0.3-1.9,0.7-2.9c2-4.7,7.4-6.9,12.2-5C33.2,23.6,35.4,29,33.4,33.7z M37.1,27.4 c-0.1,0.5-0.8,0.5-0.9,0c-0.1-0.8-0.3-1.5-0.6-2.3c-2.3-5.8-9.3-9-15.2-6.7c-5.9,2.3-8.4,9.1-6.1,14.9c0.3,0.8,0.7,1.5,1.1,2.1 c0.3,0.5-0.3,1-0.7,0.6c-1.8-1.4-3.2-3.4-4.1-5.6c-2.8-7.1,0.7-15,7.8-17.8s15.1,0.7,17.9,7.8C37.1,22.8,37.4,25.2,37.1,27.4z"/> </g> <g> <path d="M69.7,27.7c0,1.2-0.3,2.1-1,2.7c-0.6,0.6-1.5,1-2.7,1c-1.2,0-2.1-0.3-2.7-1c-0.6-0.6-1-1.6-1-2.8V17.3h-2.9 v10.6c0,1.3,0.3,2.4,0.8,3.4c0.5,1,1.3,1.7,2.3,2.2c1,0.5,2.1,0.8,3.5,0.8c1.4,0,2.5-0.3,3.5-0.8c1-0.5,1.7-1.3,2.3-2.2 c0.5-0.9,0.8-2.1,0.8-3.4V17.3h-2.9V27.7z"/> <path d="M81.7,22.4c-0.8,0-1.5,0.2-2.1,0.5c-0.6,0.3-1.1,0.8-1.5,1.3l-0.2-1.5h-2.6V34h2.8v-6.1 c0-0.9,0.2-1.6,0.7-2.2c0.5-0.5,1.2-0.8,2-0.8c0.7,0,1.3,0.2,1.7,0.7c0.4,0.5,0.6,1.2,0.6,2.1V34H86V27c0-1.4-0.4-2.6-1.1-3.4 C84.2,22.8,83.1,22.4,81.7,22.4z"/> <path d="M89.7,17.1c-0.5,0-0.9,0.2-1.2,0.5c-0.3,0.3-0.5,0.7-0.5,1.2c0,0.5,0.2,0.9,0.5,1.2c0.3,0.3,0.7,0.5,1.2,0.5 c0.5,0,0.9-0.2,1.2-0.5c0.3-0.3,0.5-0.7,0.5-1.2c0-0.5-0.2-0.9-0.5-1.2C90.5,17.3,90.1,17.1,89.7,17.1z"/> <rect x="88.3" y="22.7" width="2.8" height="11.2"/> <path d="M98,17c-0.8,0-1.5,0.1-2.1,0.4c-0.6,0.3-1.1,0.8-1.4,1.4c-0.3,0.6-0.5,1.5-0.5,2.5v1.4h-1.6V25H94V34h2.8V25 h2.7v-2.3h-2.7v-1.4c0-0.6,0.1-1,0.4-1.3c0.2-0.3,0.7-0.5,1.4-0.5c0.2,0,0.3,0,0.5,0c0.2,0,0.3,0,0.5,0v-2.4 c-0.2,0-0.5-0.1-0.7-0.1C98.5,17,98.2,17,98,17z"/> <path d="M108.9,23.1c-0.9-0.5-1.9-0.8-3.1-0.8c-1.2,0-2.2,0.3-3.1,0.8c-0.9,0.5-1.6,1.2-2.1,2.1 c-0.5,0.9-0.8,1.9-0.8,3.1c0,1.2,0.3,2.2,0.8,3.1c0.5,0.9,1.2,1.6,2.1,2.1c0.9,0.5,1.9,0.8,3.1,0.8c1.2,0,2.2-0.3,3.1-0.8 c0.9-0.5,1.6-1.2,2.1-2.1c0.5-0.9,0.8-1.9,0.8-3.1c0-1.2-0.3-2.2-0.8-3.1C110.5,24.3,109.8,23.6,108.9,23.1z M108.6,30.1 c-0.3,0.5-0.7,0.9-1.1,1.2c-0.5,0.3-1,0.4-1.7,0.4s-1.2-0.1-1.7-0.4c-0.5-0.3-0.9-0.7-1.1-1.2c-0.3-0.5-0.4-1.1-0.4-1.8 c0-0.7,0.1-1.3,0.4-1.8c0.3-0.5,0.7-0.9,1.1-1.2c0.5-0.3,1-0.4,1.7-0.4s1.2,0.1,1.7,0.4c0.5,0.3,0.9,0.7,1.1,1.2 c0.3,0.5,0.4,1.1,0.4,1.8C109,29,108.9,29.6,108.6,30.1z"/> <path d="M119.9,22.6c-0.2,0-0.4,0-0.6,0c-0.9,0-1.6,0.2-2.2,0.7c-0.4,0.3-0.7,0.7-0.9,1.2l-0.2-1.7h-2.6V34h2.8v-5.5 c0-1.1,0.3-1.9,0.9-2.4c0.6-0.5,1.4-0.8,2.4-0.8h1v-2.6C120.4,22.6,120.1,22.6,119.9,22.6z"/> </g> </g>
+</g></g>
+      </svg>
+      <span class="divisor"></span>
+      <span class="nome"><b>ConectaGlobal</b><span>Gestão de Oportunidades Internacionais</span></span>
+    </a>
+    <div class="lockup">Núcleo de Estratégias<br>Internacionais</div>
+    <div class="perfil">
+      <button id="pEst" class="on" onclick="setPerfil('estudante')">Estudante</button>
+      <button id="pNei" onclick="setPerfil('nei')">Equipe do NEI</button>
+    </div>
   </div>
 </header>
+<div class="barra"><nav id="nav"></nav></div>
 
 <main id="tela"></main>
 
 <footer>
-  Protótipo de baixa fidelidade para a disciplina Requisitos e Modelagem de Sistemas — Unifor 2026.2 · Grupo 3.<br>
-  Dados fictícios, sem servidor, sem persistência e sem autenticação real. As telas ilustram os fluxos especificados nos casos de uso CDU-01 a CDU-18.
+  <b>Protótipo acadêmico</b> — Universidade de Fortaleza · Requisitos e Modelagem de Sistemas · 2026.2 · Grupo 3<br>
+  Dados fictícios, sem servidor, sem persistência e sem autenticação real. Não é um serviço oficial da Unifor.<br>
+  Paleta e tipografia baseadas no site da Diretoria de Relações Internacionais / NEI.
 </footer>
 
 <script>
@@ -103,36 +185,34 @@ var perfil = 'estudante';
 
 var VAGAS = [
   {id:1, t:'Intercâmbio Acadêmico — Universidade do Porto', pais:'Portugal', area:'Engenharias', dur:'1 semestre',
-   mod:'Intercâmbio', prazo:'15/12/2026', bolsa:true, benef:'Isenção de propinas + auxílio mensal',
-   req:'Matrícula ativa · 30% a 70% do curso concluído · Média ≥ 7,0 · Sem reprovações · Português nativo',
-   docs:['Histórico acadêmico','Carta de motivação','Comprovante de matrícula','Documento de identificação']},
+   mod:'Intercâmbio', prazo:'15/12/2026', bolsa:true, benef:'Isenção de taxas acadêmicas + auxílio mensal',
+   req:'Matrícula ativa · 30% a 70% do curso concluído · Média ≥ 7,0 · Sem reprovações',
+   docs:['Histórico acadêmico','Carta de motivação','Curriculum Vitae','Comprovante de matrícula']},
   {id:2, t:'Dupla Titulação — Universidad de Salamanca', pais:'Espanha', area:'Todas', dur:'2 semestres',
    mod:'Dupla titulação', prazo:'08/12/2026', bolsa:false, benef:'Diploma reconhecido nos dois países',
    req:'Matrícula ativa · 50% a 70% do curso concluído · Média ≥ 8,0 · Espanhol nível B2',
    docs:['Histórico acadêmico','Certificado de espanhol','Plano de estudos','Carta de recomendação']},
   {id:3, t:'Bolsa de Pesquisa — University of Coimbra', pais:'Portugal', area:'Saúde', dur:'6 meses',
-   mod:'Pesquisa', prazo:'20/01/2027', bolsa:true, benef:'Bolsa mensal + seguro saúde',
+   bolsa:true, mod:'Pesquisa', prazo:'20/01/2027', benef:'Bolsa mensal + seguro saúde',
    req:'Matrícula ativa · A partir de 50% do curso · Média ≥ 7,5 · Vínculo com grupo de pesquisa',
    docs:['Histórico acadêmico','Projeto de pesquisa','Anuência do orientador']},
   {id:4, t:'Summer School — Politecnico di Milano', pais:'Itália', area:'Engenharias', dur:'4 semanas',
    mod:'Curta duração', prazo:'02/02/2027', bolsa:false, benef:'Créditos aproveitáveis',
-   req:'Matrícula ativa · Inglês nível B1',
-   docs:['Comprovante de matrícula','Certificado de inglês']},
+   req:'Matrícula ativa · Inglês nível B1', docs:['Comprovante de matrícula','Certificado de inglês']},
   {id:5, t:'Mobilidade Virtual COIL — UNAM', pais:'México', area:'Todas', dur:'8 semanas',
    mod:'Virtual', prazo:'28/12/2026', bolsa:false, benef:'Sem custo de deslocamento',
-   req:'Matrícula ativa · Espanhol básico',
-   docs:['Comprovante de matrícula']},
+   req:'Matrícula ativa · Espanhol básico', docs:['Comprovante de matrícula']},
   {id:6, t:'Estágio Internacional — Trinity College Dublin', pais:'Irlanda', area:'Tecnologia', dur:'1 semestre',
    mod:'Estágio', prazo:'10/12/2026', bolsa:true, benef:'Auxílio deslocamento + estágio remunerado',
    req:'Matrícula ativa · 60% a 90% do curso · Média ≥ 7,0 · Inglês nível B2',
-   docs:['Histórico acadêmico','Currículo','Certificado de inglês','Carta de motivação']}
+   docs:['Histórico acadêmico','Curriculum Vitae','Certificado de inglês','Carta de motivação']}
 ];
 
 var CANDS = [
-  {id:'C-104', vaga:'Intercâmbio Acadêmico — Universidade do Porto', aluno:'Maria Rafaele G. de Araújo', curso:'Ciência da Computação', st:'analise', data:'18/11/2026', pend:0},
-  {id:'C-098', vaga:'Estágio Internacional — Trinity College Dublin', aluno:'Allison de Oliveira Girão', curso:'Ciência da Computação', st:'pend', data:'14/11/2026', pend:1},
-  {id:'C-091', vaga:'Summer School — Politecnico di Milano', aluno:'Joana Martins Alves', curso:'Engenharia Civil', st:'enviada', data:'09/11/2026', pend:0},
-  {id:'C-087', vaga:'Bolsa de Pesquisa — University of Coimbra', aluno:'Pedro Henrique Lima', curso:'Medicina', st:'aprov', data:'02/11/2026', pend:0}
+  {id:'C-104', vaga:'Universidade do Porto', aluno:'Maria Rafaele G. de Araújo', curso:'Ciência da Computação', st:'analise', data:'18/11/2026'},
+  {id:'C-098', vaga:'Trinity College Dublin', aluno:'Allison de Oliveira Girão', curso:'Ciência da Computação', st:'pend', data:'14/11/2026'},
+  {id:'C-091', vaga:'Politecnico di Milano', aluno:'Joana Martins Alves', curso:'Engenharia Civil', st:'enviada', data:'09/11/2026'},
+  {id:'C-087', vaga:'University of Coimbra', aluno:'Pedro Henrique Lima', curso:'Medicina', st:'aprov', data:'02/11/2026'}
 ];
 
 var MOD = [
@@ -141,265 +221,226 @@ var MOD = [
 ];
 
 var ROTAS = {
-  estudante: [['', 'Oportunidades'], ['candidaturas','Minhas candidaturas'], ['portfolio','Portfólio'], ['preparacao','Preparação'], ['colaborativo','Colaborativo']],
-  nei:       [['nei','Painel de candidaturas'], ['nei-oportunidade','Cadastrar oportunidade'], ['nei-relatorios','Relatórios'], ['nei-moderacao','Moderação']]
+  estudante:[['','Oportunidades'],['candidaturas','Minhas candidaturas'],['portfolio','Portfólio'],['preparacao','Preparação'],['colaborativo','Comunidade']],
+  nei:[['nei','Candidaturas'],['nei-oportunidade','Cadastrar oportunidade'],['nei-relatorios','Relatórios'],['nei-moderacao','Moderação']]
 };
 
 function setPerfil(p){
-  perfil = p;
-  document.getElementById('pEst').className = p==='estudante' ? 'on' : '';
-  document.getElementById('pNei').className = p==='nei' ? 'on' : '';
-  location.hash = p==='estudante' ? '#/' : '#/nei';
+  perfil=p;
+  document.getElementById('pEst').className = p==='estudante'?'on':'';
+  document.getElementById('pNei').className = p==='nei'?'on':'';
+  location.hash = p==='estudante'?'#/':'#/nei';
   render();
 }
-function ir(r){ location.hash = '#/'+r; }
+function ir(r){ location.hash='#/'+r; }
 function rota(){ return (location.hash||'#/').replace(/^#\/?/,''); }
+function val(id){ var e=document.getElementById(id); return e?e.value:''; }
 
 function menu(){
-  var r = rota(), h='';
+  var r=rota(), h='';
   ROTAS[perfil].forEach(function(x){
-    var ativo = (x[0]===r) || (x[0]==='' && r==='') ? ' class="on"' : '';
-    h += '<a href="#/'+x[0]+'"'+ativo+'>'+x[1]+'</a>';
+    var on=(x[0]===r)||(x[0]===''&&r==='')?' class="on"':'';
+    h+='<a href="#/'+x[0]+'"'+on+'>'+x[1]+'</a>';
   });
-  h += '<a href="#/login">Acesso</a>';
-  document.getElementById('nav').innerHTML = h;
+  h+='<a href="#/login">Acesso</a>';
+  document.getElementById('nav').innerHTML=h;
 }
-
 function selo(st){
   var m={rascunho:'Rascunho',enviada:'Enviada',analise:'Em análise',pend:'Pendência documental',aprov:'Aprovada internamente'};
-  return '<span class="st '+st+'">'+m[st]+'</span>';
+  return '<span class="st '+st+'"><i></i>'+m[st]+'</span>';
 }
 
-// ---------------- TELAS ----------------
 function telaLogin(){
   return '<span class="cdu">CDU-15 · Acessar o sistema</span>'+
   '<h1>Entrar no ConectaGlobal</h1>'+
   '<p class="sub">O acesso identificado é pré-condição das funções restritas (RF-21, RN-19). O método de autenticação permanece a definir (RNF-08).</p>'+
-  '<div class="card" style="max-width:430px">'+
-    '<div class="campo"><label>Matrícula ou e-mail institucional</label><input type="text" value="2127483@edu.unifor.br" style="width:100%"></div>'+
-    '<div class="campo"><label>Senha</label><input type="text" value="••••••••" style="width:100%"></div>'+
-    '<div class="campo"><label>Entrar como</label><select id="selPerfil" style="width:100%"><option value="estudante">Estudante (AT-01)</option><option value="nei">Equipe do NEI (AT-02)</option></select></div>'+
-    '<button class="b" onclick="setPerfil(document.getElementById(\'selPerfil\').value)">Entrar</button>'+
+  '<div class="card" style="max-width:440px">'+
+   '<div class="campo"><label>Matrícula ou e-mail institucional</label><input type="text" value="2127483@edu.unifor.br" style="width:100%"></div>'+
+   '<div class="campo"><label>Senha</label><input type="text" value="••••••••" style="width:100%"></div>'+
+   '<div class="campo"><label>Entrar como</label><select id="selPerfil" style="width:100%"><option value="estudante">Estudante (AT-01)</option><option value="nei">Equipe do NEI (AT-02)</option></select></div>'+
+   '<button class="b" onclick="setPerfil(document.getElementById(\'selPerfil\').value)">Entrar</button>'+
   '</div>'+
   '<div class="aviso">A sessão é encerrada por inatividade e no logout explícito (RNF-27). Neste protótipo não há autenticação real: o seletor apenas alterna as telas de cada perfil.</div>';
 }
 
 function telaVagas(){
-  var h = '<span class="cdu">CDU-01 · Consultar oportunidades internacionais</span>'+
+  var h='<span class="cdu">CDU-01 · Consultar oportunidades internacionais</span>'+
   '<h1>Oportunidades internacionais</h1>'+
-  '<p class="sub">Convênios com mais de 140 instituições em 30 países. Filtre por país, área, duração, modalidade, prazo e benefício (RF-01, RF-02).</p>'+
+  '<p class="sub">Acesso a mais de 140 instituições em 30 países. Filtre por país, área, modalidade e benefício (RF-01, RF-02).</p>'+
   '<div class="filtros">'+
-    '<select onchange="filtrar()" id="fPais"><option value="">Todos os países</option><option>Portugal</option><option>Espanha</option><option>Itália</option><option>Irlanda</option><option>México</option></select>'+
-    '<select onchange="filtrar()" id="fArea"><option value="">Todas as áreas</option><option>Engenharias</option><option>Saúde</option><option>Tecnologia</option><option>Todas</option></select>'+
-    '<select onchange="filtrar()" id="fMod"><option value="">Todas as modalidades</option><option>Intercâmbio</option><option>Dupla titulação</option><option>Pesquisa</option><option>Estágio</option><option>Curta duração</option><option>Virtual</option></select>'+
-    '<select onchange="filtrar()" id="fBolsa"><option value="">Com e sem bolsa</option><option value="s">Somente com bolsa</option></select>'+
+   '<select onchange="filtrar()" id="fPais"><option value="">Todos os países</option><option>Portugal</option><option>Espanha</option><option>Itália</option><option>Irlanda</option><option>México</option></select>'+
+   '<select onchange="filtrar()" id="fArea"><option value="">Todas as áreas</option><option>Engenharias</option><option>Saúde</option><option>Tecnologia</option><option>Todas</option></select>'+
+   '<select onchange="filtrar()" id="fMod"><option value="">Todas as modalidades</option><option>Intercâmbio</option><option>Dupla titulação</option><option>Pesquisa</option><option>Estágio</option><option>Curta duração</option><option>Virtual</option></select>'+
+   '<select onchange="filtrar()" id="fBolsa"><option value="">Com e sem bolsa</option><option value="s">Somente com bolsa</option></select>'+
   '</div><div class="grid" id="lista"></div>'+
   '<div class="aviso" id="vazio" style="display:none">Nenhuma oportunidade corresponde aos filtros selecionados (fluxo alternativo A2 do CDU-01).</div>';
-  setTimeout(filtrar,0);
-  return h;
+  setTimeout(filtrar,0); return h;
 }
 function filtrar(){
-  var p=val('fPais'), a=val('fArea'), m=val('fMod'), b=val('fBolsa');
-  var r = VAGAS.filter(function(v){
-    return (!p||v.pais===p) && (!a||v.area===a) && (!m||v.mod===m) && (!b||v.bolsa);
-  });
+  var p=val('fPais'),a=val('fArea'),m=val('fMod'),b=val('fBolsa');
+  var r=VAGAS.filter(function(v){return (!p||v.pais===p)&&(!a||v.area===a)&&(!m||v.mod===m)&&(!b||v.bolsa)});
   var el=document.getElementById('lista'); if(!el) return;
-  el.innerHTML = r.map(function(v){
+  el.innerHTML=r.map(function(v){
     return '<div class="vaga" onclick="ir(\'vaga/'+v.id+'\')">'+
-      '<h3>'+v.t+'</h3>'+
-      '<div class="meta">'+v.pais+' · '+v.area+' · '+v.dur+'</div>'+
-      '<div class="meta">Inscrições até <b>'+v.prazo+'</b></div>'+
-      '<div class="tags"><span class="tag">'+v.mod+'</span>'+(v.bolsa?'<span class="tag bolsa">Com bolsa</span>':'')+'</div>'+
-    '</div>';
+     '<h3>'+v.t+'</h3>'+
+     '<div class="meta">'+v.pais+' · '+v.area+' · '+v.dur+'</div>'+
+     '<div class="meta">Inscrições até <b>'+v.prazo+'</b></div>'+
+     '<div class="tags"><span class="tag">'+v.mod+'</span>'+(v.bolsa?'<span class="tag bolsa">Com bolsa</span>':'')+'</div></div>';
   }).join('');
-  document.getElementById('vazio').style.display = r.length ? 'none':'block';
+  document.getElementById('vazio').style.display=r.length?'none':'block';
 }
-function val(id){ var e=document.getElementById(id); return e?e.value:''; }
 
 function telaVaga(id){
-  var v = VAGAS.filter(function(x){return x.id==id})[0];
+  var v=VAGAS.filter(function(x){return x.id==id})[0];
   return '<button class="voltar" onclick="ir(\'\')">&larr; Voltar às oportunidades</button>'+
   '<span class="cdu">CDU-01 · Detalhe da oportunidade</span>'+
   '<h1>'+v.t+'</h1>'+
   '<p class="sub">'+v.pais+' · '+v.area+' · '+v.dur+' · Modalidade: '+v.mod+'</p>'+
   '<div class="card">'+
-    '<div class="linha"><span>Prazo de inscrição</span><b>'+v.prazo+'</b></div>'+
-    '<div class="linha"><span>Benefícios</span><b>'+v.benef+'</b></div>'+
-    '<div class="linha"><span>Responsável pela atualização</span><b>Equipe do NEI</b></div>'+
-  '</div>'+
-  '<div class="card"><h3 style="margin-top:0;font-size:16px">Critérios de elegibilidade</h3>'+
-    '<p style="font-size:14px;line-height:1.7;margin:0;color:#35435C">'+v.req+'</p>'+
-    '<div class="aviso" style="margin-bottom:0">Os critérios pertencem a esta oportunidade e não se aplicam automaticamente a outros editais (RN-02, RN-03).</div>'+
-  '</div>'+
-  '<div class="card"><h3 style="margin-top:0;font-size:16px">Documentos exigidos</h3>'+
-    v.docs.map(function(d){return '<div class="check"><i class="alerta">•</i><span>'+d+'</span></div>'}).join('')+
-  '</div>'+
+   '<div class="linha"><span>Prazo de inscrição</span><b>'+v.prazo+'</b></div>'+
+   '<div class="linha"><span>Benefícios</span><b>'+v.benef+'</b></div>'+
+   '<div class="linha"><span>Responsável pela atualização</span><b>Equipe do NEI</b></div></div>'+
+  '<div class="card"><h3>Critérios de elegibilidade</h3>'+
+   '<p style="font-size:14px;line-height:1.75;margin:0;color:#3B4B6B">'+v.req+'</p>'+
+   '<div class="aviso" style="margin-bottom:0">Os critérios pertencem a esta oportunidade e não se aplicam automaticamente a outros editais (RN-02, RN-03).</div></div>'+
+  '<div class="card"><h3>Documentos exigidos</h3>'+
+   v.docs.map(function(d){return '<div class="check"><i class="alerta">○</i><span>'+d+'</span></div>'}).join('')+'</div>'+
   '<div class="acoes">'+
-    '<button class="b" onclick="ir(\'autoavaliacao/'+v.id+'\')">Verificar minha elegibilidade</button>'+
-    '<button class="b g" onclick="ir(\'candidatura/'+v.id+'\')">Registrar candidatura</button>'+
-  '</div>';
+   '<button class="b" onclick="ir(\'autoavaliacao/'+v.id+'\')">Verificar minha elegibilidade</button>'+
+   '<button class="b g" onclick="ir(\'candidatura/'+v.id+'\')">Registrar candidatura</button></div>';
 }
 
 function telaAuto(id){
-  var v = VAGAS.filter(function(x){return x.id==id})[0];
+  var v=VAGAS.filter(function(x){return x.id==id})[0];
   return '<button class="voltar" onclick="ir(\'vaga/'+id+'\')">&larr; Voltar à oportunidade</button>'+
   '<span class="cdu">CDU-02 · Verificar elegibilidade inicial</span>'+
   '<h1>Autoavaliação de elegibilidade</h1>'+
   '<p class="sub">Compare seus dados com os critérios cadastrados para <b>'+v.t+'</b>.</p>'+
-  '<div class="card" style="max-width:520px">'+
-    '<div class="campo"><label>Situação da matrícula</label><select id="a1" style="width:100%"><option>Ativa</option><option>Trancada</option></select></div>'+
-    '<div class="campo"><label>Percentual do curso concluído</label><input type="number" id="a2" value="45" style="width:100%"></div>'+
-    '<div class="campo"><label>Média geral</label><input type="number" id="a3" step="0.1" value="8.2" style="width:100%"></div>'+
-    '<div class="campo"><label>Possui reprovações?</label><select id="a4" style="width:100%"><option>Não</option><option>Sim</option></select></div>'+
-    '<button class="b" onclick="calcular()">Verificar</button>'+
-  '</div>'+
-  '<div id="res"></div>';
+  '<div class="card" style="max-width:540px">'+
+   '<div class="campo"><label>Situação da matrícula</label><select id="a1" style="width:100%"><option>Ativa</option><option>Trancada</option></select></div>'+
+   '<div class="campo"><label>Percentual do curso concluído</label><input type="number" id="a2" value="45" style="width:100%"></div>'+
+   '<div class="campo"><label>Média geral</label><input type="number" id="a3" step="0.1" value="8.2" style="width:100%"></div>'+
+   '<div class="campo"><label>Possui reprovações?</label><select id="a4" style="width:100%"><option>Não</option><option>Sim</option></select></div>'+
+   '<button class="b" onclick="calcular()">Verificar</button></div><div id="res"></div>';
 }
 function calcular(){
-  var ativa = val('a1')==='Ativa', pct = parseFloat(val('a2')||0), med = parseFloat(val('a3')||0), rep = val('a4')==='Sim';
-  var itens = [
-    ['Matrícula ativa', ativa],
-    ['Curso concluído entre 30% e 70% (informado: '+pct+'%)', pct>=30 && pct<=70],
-    ['Média igual ou superior a 7,0 (informada: '+med.toFixed(1).replace('.',',')+')', med>=7],
-    ['Ausência de reprovações', !rep]
-  ];
-  var atende = itens.every(function(i){return i[1]});
-  document.getElementById('res').innerHTML =
-    '<div class="card"><h3 style="margin-top:0;font-size:16px">Resultado indicativo</h3>'+
-    itens.map(function(i){
-      return '<div class="check"><i class="'+(i[1]?'sim':'nao')+'">'+(i[1]?'✓':'✗')+'</i><span>'+i[0]+'</span></div>';
-    }).join('')+
-    (atende
-      ? '<div class="ok">Seu perfil <b>atende aos critérios cadastrados</b> para esta oportunidade.</div>'
-      : '<div class="aviso" style="background:#FDF4F4;border-color:#E8B4B0;border-left-color:#B3261E;color:#7A1C16"><b>Seu perfil não atende a um ou mais critérios cadastrados.</b> Você ainda pode registrar sua candidatura: a análise oficial é feita pela equipe responsável.</div>')+
-    '<div class="aviso">Este resultado é <b>indicativo</b> e não representa aprovação, seleção ou concessão de bolsa. A análise oficial cabe à equipe do NEI (RN-04).</div>'+
-    '<div class="acoes"><button class="b" onclick="ir(\'candidatura/1\')">Registrar candidatura mesmo assim</button>'+
-    '<button class="b g" onclick="ir(\'\')">Ver outras oportunidades</button></div></div>';
+  var ativa=val('a1')==='Ativa', pct=parseFloat(val('a2')||0), med=parseFloat(val('a3')||0), rep=val('a4')==='Sim';
+  var itens=[['Matrícula ativa',ativa],
+    ['Curso concluído entre 30% e 70% (informado: '+pct+'%)',pct>=30&&pct<=70],
+    ['Média igual ou superior a 7,0 (informada: '+med.toFixed(1).replace('.',',')+')',med>=7],
+    ['Ausência de reprovações',!rep]];
+  var atende=itens.every(function(i){return i[1]});
+  document.getElementById('res').innerHTML='<div class="card"><h3>Resultado indicativo</h3>'+
+   itens.map(function(i){return '<div class="check"><i class="'+(i[1]?'sim':'nao')+'">'+(i[1]?'✓':'✗')+'</i><span>'+i[0]+'</span></div>'}).join('')+
+   (atende?'<div class="ok">Seu perfil <b>atende aos critérios cadastrados</b> para esta oportunidade.</div>'
+          :'<div class="nega"><b>Seu perfil não atende a um ou mais critérios cadastrados.</b> Você ainda pode registrar sua candidatura: a análise oficial é feita pela equipe responsável.</div>')+
+   '<div class="aviso">Este resultado é <b>indicativo</b> e não representa aprovação, seleção ou concessão de bolsa. A análise oficial cabe à equipe do NEI (RN-04).</div>'+
+   '<div class="acoes"><button class="b" onclick="ir(\'candidatura/1\')">Registrar candidatura mesmo assim</button>'+
+   '<button class="b g" onclick="ir(\'\')">Ver outras oportunidades</button></div></div>';
 }
 
 function telaCand(id){
-  var v = VAGAS.filter(function(x){return x.id==id})[0] || VAGAS[0];
+  var v=VAGAS.filter(function(x){return x.id==id})[0]||VAGAS[0];
   return '<button class="voltar" onclick="ir(\'vaga/'+v.id+'\')">&larr; Voltar à oportunidade</button>'+
   '<span class="cdu">CDU-03 · Registrar candidatura &nbsp;·&nbsp; CDU-16 · Portfólio digital</span>'+
   '<h1>Registrar candidatura</h1>'+
   '<p class="sub">'+v.t+' · prazo até '+v.prazo+'</p>'+
   '<div class="passos"><div class="passo done">1. Dados pessoais</div><div class="passo on">2. Documentos</div><div class="passo">3. Revisão</div><div class="passo">4. Envio</div></div>'+
-  '<div class="card"><h3 style="margin-top:0;font-size:16px">Documentos exigidos para esta oportunidade</h3>'+
-    '<p class="sub" style="margin-bottom:12px">Itens já presentes no seu portfólio podem ser reaproveitados (RF-22, CDU-16).</p>'+
-    v.docs.map(function(d,i){
-      var tem = i<2;
-      return '<div class="check"><i class="'+(tem?'sim':'alerta')+'">'+(tem?'✓':'○')+'</i><span style="flex:1">'+d+
-        (tem?' <span class="tag" style="margin-left:6px">do portfólio</span>':'')+'</span>'+
-        '<button class="b g mini">'+(tem?'Substituir':'Anexar')+'</button></div>';
-    }).join('')+
-    '<div class="aviso">O sistema apresenta os documentos exigidos para a oportunidade correspondente (RN-06) e impede o envio após o prazo cadastrado (RN-09).</div>'+
-    '<div class="acoes"><button class="b" onclick="ir(\'enviada\')">Enviar candidatura</button><button class="b g" onclick="ir(\'candidaturas\')">Salvar como rascunho</button></div>'+
-  '</div>';
+  '<div class="card"><h3>Documentos exigidos para esta oportunidade</h3>'+
+   '<p class="sub" style="margin-bottom:14px">Itens já presentes no seu portfólio podem ser reaproveitados (RF-22, CDU-16).</p>'+
+   v.docs.map(function(d,i){var tem=i<2;
+     return '<div class="check"><i class="'+(tem?'sim':'alerta')+'">'+(tem?'✓':'○')+'</i><span style="flex:1">'+d+
+      (tem?' <span class="tag" style="margin-left:7px">do portfólio</span>':'')+'</span>'+
+      '<button class="b g mini">'+(tem?'Substituir':'Anexar')+'</button></div>'}).join('')+
+   '<div class="aviso">O sistema apresenta os documentos exigidos para a oportunidade correspondente (RN-06) e impede o envio após o prazo cadastrado (RN-09).</div>'+
+   '<div class="acoes"><button class="b" onclick="ir(\'enviada\')">Enviar candidatura</button>'+
+   '<button class="b g" onclick="ir(\'candidaturas\')">Salvar como rascunho</button></div></div>';
 }
 
 function telaEnviada(){
-  return '<span class="cdu">CDU-03 · Pós-condição</span>'+
-  '<h1>Candidatura registrada</h1>'+
-  '<div class="ok"><b>Candidatura C-107 registrada em 26/11/2026, às 23h52.</b><br>Vinculada à oportunidade Intercâmbio Acadêmico — Universidade do Porto (RN-05).</div>'+
+  return '<span class="cdu">CDU-03 · Pós-condição</span><h1>Candidatura registrada</h1>'+
+  '<div class="ok"><b>Candidatura C-107 registrada em 01/12/2026, às 04h40.</b><br>Vinculada à oportunidade Intercâmbio Acadêmico — Universidade do Porto (RN-05).</div>'+
   '<div class="card">'+
-    '<div class="linha"><span>Situação inicial</span>'+selo('enviada')+'</div>'+
-    '<div class="linha"><span>Próxima etapa</span><b>Conferência documental pela equipe do NEI</b></div>'+
-    '<div class="linha"><span>Notificações</span><b>Você será avisado a cada mudança de situação (RF-13, RN-17)</b></div>'+
-  '</div>'+
+   '<div class="linha"><span>Situação inicial</span>'+selo('enviada')+'</div>'+
+   '<div class="linha"><span>Próxima etapa</span><b>Conferência documental pela equipe do NEI</b></div>'+
+   '<div class="linha"><span>Notificações</span><b>Você será avisado a cada mudança de situação (RF-13, RN-17)</b></div></div>'+
   '<div class="acoes"><button class="b" onclick="ir(\'candidaturas\')">Acompanhar minhas candidaturas</button></div>';
 }
 
 function telaCands(){
-  return '<span class="cdu">CDU-04 · Acompanhar candidatura</span>'+
-  '<h1>Minhas candidaturas</h1>'+
+  return '<span class="cdu">CDU-04 · Acompanhar candidatura</span><h1>Minhas candidaturas</h1>'+
   '<p class="sub">Situação atual, pendências e histórico de cada candidatura (RF-07, RF-08, RN-07).</p>'+
-  '<div class="card" style="padding:8px 20px"><table><tr><th>Candidatura</th><th>Oportunidade</th><th>Enviada em</th><th>Situação</th></tr>'+
-    '<tr><td><b>C-107</b></td><td>Universidade do Porto</td><td>26/11/2026</td><td>'+selo('enviada')+'</td></tr>'+
-    '<tr><td><b>C-104</b></td><td>Politecnico di Milano</td><td>18/11/2026</td><td>'+selo('analise')+'</td></tr>'+
-    '<tr><td><b>C-092</b></td><td>Trinity College Dublin</td><td>11/11/2026</td><td>'+selo('pend')+'</td></tr>'+
+  '<div class="card" style="padding:10px 21px"><table><tr><th>Candidatura</th><th>Oportunidade</th><th>Enviada em</th><th>Situação</th></tr>'+
+   '<tr><td><b>C-107</b></td><td>Universidade do Porto</td><td>01/12/2026</td><td>'+selo('enviada')+'</td></tr>'+
+   '<tr><td><b>C-104</b></td><td>Politecnico di Milano</td><td>18/11/2026</td><td>'+selo('analise')+'</td></tr>'+
+   '<tr><td><b>C-092</b></td><td>Trinity College Dublin</td><td>11/11/2026</td><td>'+selo('pend')+'</td></tr>'+
   '</table></div>'+
-  '<div class="card"><h3 style="margin-top:0;font-size:16px">C-092 · Trinity College Dublin — pendência</h3>'+
-    '<div class="check"><i class="nao">!</i><span style="flex:1">Certificado de inglês vencido — reenviar até 05/12/2026</span><button class="b mini">Reenviar</button></div>'+
-    '<h3 style="font-size:15px;margin:20px 0 6px">Histórico</h3>'+
-    '<div class="linha"><span>11/11/2026 · Candidatura enviada</span><span class="tag">Estudante</span></div>'+
-    '<div class="linha"><span>13/11/2026 · Conferência documental iniciada</span><span class="tag">Equipe do NEI</span></div>'+
-    '<div class="linha"><span>19/11/2026 · Pendência registrada: certificado de inglês</span><span class="tag">Equipe do NEI</span></div>'+
-    '<div class="aviso" style="margin-bottom:0">Toda alteração de situação registra data, hora e responsável (RN-10). A aprovação interna não garante aceitação pela instituição de destino (RN-11).</div>'+
-  '</div>';
+  '<div class="card"><h3>C-092 · Trinity College Dublin — pendência</h3>'+
+   '<div class="check"><i class="nao">!</i><span style="flex:1">Certificado de inglês vencido — reenviar até 05/12/2026</span><button class="b mini">Reenviar</button></div>'+
+   '<h3 style="margin:22px 0 6px">Histórico</h3>'+
+   '<div class="linha"><span>11/11/2026 · Candidatura enviada</span><span class="tag">Estudante</span></div>'+
+   '<div class="linha"><span>13/11/2026 · Conferência documental iniciada</span><span class="tag">Equipe do NEI</span></div>'+
+   '<div class="linha"><span>19/11/2026 · Pendência registrada: certificado de inglês</span><span class="tag">Equipe do NEI</span></div>'+
+   '<div class="aviso" style="margin-bottom:0">Toda alteração de situação registra data, hora e responsável (RN-10). A aprovação interna não garante aceitação pela instituição de destino (RN-11).</div></div>';
 }
 
 function telaPortfolio(){
-  return '<span class="cdu">CDU-16 · Manter portfólio digital</span>'+
-  '<h1>Portfólio digital</h1>'+
+  return '<span class="cdu">CDU-16 · Manter portfólio digital</span><h1>Portfólio digital</h1>'+
   '<p class="sub">Dados e documentos reaproveitáveis entre candidaturas (RF-22). Acesso restrito ao próprio candidato e a perfis autorizados (RN-15).</p>'+
-  '<div class="card"><h3 style="margin-top:0;font-size:16px">Documentos</h3>'+
-    [['Histórico acadêmico','Atualizado em 20/11/2026','sim'],
-     ['Comprovante de matrícula','Atualizado em 20/11/2026','sim'],
-     ['Carta de motivação','Atualizada em 12/10/2026','sim'],
-     ['Certificado de inglês','Vencido em 30/09/2026','nao'],
-     ['Certificado de espanhol','Não enviado','alerta']].map(function(d){
-      return '<div class="check"><i class="'+d[2]+'">'+(d[2]==='sim'?'✓':d[2]==='nao'?'!':'○')+'</i>'+
-        '<span style="flex:1"><b>'+d[0]+'</b><br><span style="color:#64748B;font-size:13px">'+d[1]+'</span></span>'+
-        '<button class="b g mini">Atualizar</button></div>';
-    }).join('')+
-  '</div>'+
-  '<div class="card"><h3 style="margin-top:0;font-size:16px">Aproveitamento de créditos</h3>'+
-    '<span class="cdu" style="margin-bottom:8px">CDU-17</span>'+
-    '<div class="linha"><span>Mobilidade concluída · Politecnico di Milano (2026.1)</span>'+selo('analise')+'</div>'+
-    '<div class="aviso" style="margin-bottom:0">O registro é informativo. A decisão sobre o aproveitamento cabe às instâncias acadêmicas responsáveis (RN-20).</div>'+
-  '</div>';
+  '<div class="card"><h3>Documentos</h3>'+
+   [['Histórico acadêmico','Atualizado em 20/11/2026','sim'],
+    ['Comprovante de matrícula','Atualizado em 20/11/2026','sim'],
+    ['Carta de motivação','Atualizada em 12/10/2026','sim'],
+    ['Certificado de inglês','Vencido em 30/09/2026','nao'],
+    ['Certificado de espanhol','Não enviado','alerta']].map(function(d){
+     return '<div class="check"><i class="'+d[2]+'">'+(d[2]==='sim'?'✓':d[2]==='nao'?'!':'○')+'</i>'+
+      '<span style="flex:1"><b>'+d[0]+'</b><br><span style="color:#5A6A86;font-size:13px">'+d[1]+'</span></span>'+
+      '<button class="b g mini">Atualizar</button></div>'}).join('')+'</div>'+
+  '<div class="card"><h3>Aproveitamento de créditos <span class="cdu" style="margin-left:6px">CDU-17</span></h3>'+
+   '<div class="linha"><span>Mobilidade concluída · Politecnico di Milano (2026.1)</span>'+selo('analise')+'</div>'+
+   '<div class="aviso" style="margin-bottom:0">O registro é informativo. A decisão sobre o aproveitamento cabe às instâncias acadêmicas, que analisam a compatibilidade de carga horária e conteúdo (RN-20).</div></div>';
 }
 
 function telaPrep(){
-  return '<span class="cdu">CDU-10 · Consultar recursos de preparação</span>'+
-  '<h1>Central de preparação</h1>'+
-  '<p class="sub">Recursos de idiomas, cultura e planejamento financeiro para a mobilidade (RF-05).</p>'+
-  '<div class="grid">'+
-   [['Idiomas e certificação','Cursos, níveis exigidos por destino e calendário de exames de proficiência.'],
-    ['Preparação cultural','Orientações sobre o país de destino, moradia, documentação e vistos.'],
-    ['Planejamento financeiro','Estimativa de custos por destino e busca de bolsas disponíveis.'],
-    ['Checklist de viagem','Prazos, seguro, passagens e o que resolver antes do embarque.']].map(function(c){
-     return '<div class="vaga"><h3>'+c[0]+'</h3><div class="meta">'+c[1]+'</div></div>';
-   }).join('')+'</div>';
+  return '<span class="cdu">CDU-10 · Consultar recursos de preparação</span><h1>Central de preparação</h1>'+
+  '<p class="sub">Recursos de idiomas, cultura e planejamento financeiro para a mobilidade (RF-05).</p><div class="grid">'+
+  [['Idiomas e certificação','Cursos, níveis exigidos por destino e calendário de exames de proficiência.'],
+   ['Preparação cultural','Orientações sobre o país de destino, moradia, documentação e vistos.'],
+   ['Planejamento financeiro','Estimativa de custos por destino e busca de bolsas disponíveis.'],
+   ['Checklist de viagem','Prazos, seguro, passagens e o que resolver antes do embarque.']]
+   .map(function(c){return '<div class="vaga"><h3>'+c[0]+'</h3><div class="meta">'+c[1]+'</div></div>'}).join('')+'</div>';
 }
 
 function telaColab(){
   return '<span class="cdu">CDU-11 · Relatos e mentoria &nbsp;·&nbsp; CDU-12 · Atividades colaborativas &nbsp;·&nbsp; CDU-13 · Integração</span>'+
   '<h1>Comunidade ConectaGlobal</h1>'+
-  '<p class="sub">Relatos, mentoria, Tandem, eventos e fórum. Todo conteúdo publicável passa por moderação antes de ficar visível (RN-12, RN-18).</p>'+
-  '<div class="grid">'+
-   [['Relatos de experiência','12 relatos publicados de 8 destinos.'],
-    ['Rede de mentoria','Converse com quem já participou da mobilidade.'],
-    ['Tandem de idiomas','Pratique com estudantes estrangeiros recebidos.'],
-    ['Agenda de eventos','Workshops e palestras sobre internacionalização.'],
-    ['Fórum de dúvidas','Perguntas sobre editais, documentos e prazos.'],
-    ['Integração de recebidos','Orientações para incoming students (CDU-13).']].map(function(c){
-     return '<div class="vaga"><h3>'+c[0]+'</h3><div class="meta">'+c[1]+'</div></div>';
-   }).join('')+'</div>'+
-  '<div class="card"><h3 style="margin-top:0;font-size:16px">Publicar relato de experiência</h3>'+
+  '<p class="sub">Relatos, mentoria, Tandem, eventos e fórum. Todo conteúdo publicável passa por moderação antes de ficar visível (RN-12, RN-18).</p><div class="grid">'+
+  [['Relatos de experiência','12 relatos publicados de 8 destinos.'],
+   ['Rede de mentoria','Converse com quem já participou da mobilidade.'],
+   ['Tandem de idiomas','Pratique com estudantes estrangeiros recebidos.'],
+   ['Agenda de eventos','Workshops e palestras sobre internacionalização.'],
+   ['Fórum de dúvidas','Perguntas sobre editais, documentos e prazos.'],
+   ['Integração de recebidos','Orientações para incoming students (CDU-13).']]
+   .map(function(c){return '<div class="vaga"><h3>'+c[0]+'</h3><div class="meta">'+c[1]+'</div></div>'}).join('')+'</div>'+
+  '<div class="card"><h3>Publicar relato de experiência</h3>'+
    '<div class="campo"><label>Título</label><input type="text" style="width:100%" placeholder="Um semestre em Coimbra"></div>'+
    '<div class="campo"><label>Relato</label><textarea rows="3" style="width:100%" placeholder="Conte como foi a sua experiência..."></textarea></div>'+
    '<button class="b">Enviar para moderação</button>'+
-   '<div class="aviso" style="margin-bottom:0">O relato fica indisponível aos demais usuários até haver decisão registrada de moderação (RN-12, RN-18).</div>'+
-  '</div>';
+   '<div class="aviso" style="margin-bottom:0">O relato fica indisponível aos demais usuários até haver decisão registrada de moderação (RN-12, RN-18).</div></div>';
 }
 
 function telaNei(){
-  return '<span class="cdu">CDU-07 · Analisar candidaturas</span>'+
-  '<h1>Painel de candidaturas</h1>'+
+  return '<span class="cdu">CDU-07 · Analisar candidaturas</span><h1>Painel de candidaturas</h1>'+
   '<p class="sub">Acesso restrito à equipe do NEI e a perfis autorizados (RN-08, RN-13).</p>'+
   '<div class="kpi">'+
-    '<div><div class="n">37</div><div class="l">Candidaturas no período</div></div>'+
-    '<div><div class="n">12</div><div class="l">Aguardando análise</div></div>'+
-    '<div><div class="n">5</div><div class="l">Com pendência documental</div></div>'+
-    '<div><div class="n">9</div><div class="l">Oportunidades publicadas</div></div>'+
-  '</div>'+
-  '<div class="card" style="padding:8px 20px"><table><tr><th>ID</th><th>Candidato</th><th>Oportunidade</th><th>Enviada</th><th>Situação</th><th></th></tr>'+
-    CANDS.map(function(c){
-      return '<tr><td><b>'+c.id+'</b></td><td>'+c.aluno+'<br><span style="color:#64748B;font-size:12.5px">'+c.curso+'</span></td>'+
-      '<td style="font-size:13px">'+c.vaga+'</td><td>'+c.data+'</td><td>'+selo(c.st)+'</td>'+
-      '<td><button class="b g mini" onclick="ir(\'nei-analise\')">Analisar</button></td></tr>';
-    }).join('')+
+   '<div><div class="n">37</div><div class="l">Candidaturas no período</div></div>'+
+   '<div><div class="n">12</div><div class="l">Aguardando análise</div></div>'+
+   '<div><div class="n">5</div><div class="l">Com pendência documental</div></div>'+
+   '<div><div class="n">9</div><div class="l">Oportunidades publicadas</div></div></div>'+
+  '<div class="card" style="padding:10px 21px"><table><tr><th>ID</th><th>Candidato</th><th>Oportunidade</th><th>Enviada</th><th>Situação</th><th></th></tr>'+
+   CANDS.map(function(c){return '<tr><td><b>'+c.id+'</b></td><td>'+c.aluno+'<br><span style="color:#5A6A86;font-size:12.5px">'+c.curso+'</span></td>'+
+    '<td style="font-size:13px">'+c.vaga+'</td><td>'+c.data+'</td><td>'+selo(c.st)+'</td>'+
+    '<td><button class="b g mini" onclick="ir(\'nei-analise\')">Analisar</button></td></tr>'}).join('')+
   '</table></div>';
 }
 
@@ -408,18 +449,14 @@ function telaAnalise(){
   '<span class="cdu">CDU-07 · Analisar candidatura &nbsp;·&nbsp; CDU-08 · Notificações</span>'+
   '<h1>Candidatura C-104</h1>'+
   '<p class="sub">Maria Rafaele G. de Araújo · Ciência da Computação · Universidade do Porto</p>'+
-  '<div class="card"><h3 style="margin-top:0;font-size:16px">Conferência documental</h3>'+
-    [['Histórico acadêmico','sim'],['Carta de motivação','sim'],['Comprovante de matrícula','sim'],['Documento de identificação','alerta']].map(function(d){
-      return '<div class="check"><i class="'+d[1]+'">'+(d[1]==='sim'?'✓':'○')+'</i><span style="flex:1">'+d[0]+'</span>'+
-      '<button class="b g mini">Abrir</button></div>';
-    }).join('')+
-  '</div>'+
-  '<div class="card"><h3 style="margin-top:0;font-size:16px">Registrar decisão</h3>'+
-    '<div class="campo"><label>Nova situação</label><select style="width:100%"><option>Em análise</option><option>Pendência documental</option><option>Aprovada internamente</option><option>Não selecionada</option></select></div>'+
-    '<div class="campo"><label>Observações</label><textarea rows="2" style="width:100%" placeholder="Registro da análise..."></textarea></div>'+
-    '<button class="b">Salvar e notificar o candidato</button>'+
-    '<div class="aviso" style="margin-bottom:0">A alteração registra data, hora e responsável (RN-10) e dispara notificação ao candidato (RN-17). A aprovação interna não garante aceitação pela instituição de destino (RN-11).</div>'+
-  '</div>';
+  '<div class="card"><h3>Conferência documental</h3>'+
+   [['Histórico acadêmico','sim'],['Carta de motivação','sim'],['Curriculum Vitae','sim'],['Comprovante de matrícula','alerta']]
+    .map(function(d){return '<div class="check"><i class="'+d[1]+'">'+(d[1]==='sim'?'✓':'○')+'</i><span style="flex:1">'+d[0]+'</span><button class="b g mini">Abrir</button></div>'}).join('')+'</div>'+
+  '<div class="card"><h3>Registrar decisão</h3>'+
+   '<div class="campo"><label>Nova situação</label><select style="width:100%"><option>Em análise</option><option>Pendência documental</option><option>Aprovada internamente</option><option>Não selecionada</option></select></div>'+
+   '<div class="campo"><label>Observações</label><textarea rows="2" style="width:100%" placeholder="Registro da análise..."></textarea></div>'+
+   '<button class="b">Salvar e notificar o candidato</button>'+
+   '<div class="aviso" style="margin-bottom:0">A alteração registra data, hora e responsável (RN-10) e dispara notificação ao candidato (RN-17). A aprovação interna não garante aceitação pela instituição de destino (RN-11).</div></div>';
 }
 
 function telaNeiOp(){
@@ -427,77 +464,63 @@ function telaNeiOp(){
   '<h1>Cadastrar oportunidade</h1>'+
   '<p class="sub">Somente a equipe do NEI ou perfil autorizado pode criar, editar, publicar, suspender ou encerrar oportunidades (RN-08, RN-14).</p>'+
   '<div class="card">'+
-    '<div class="campo"><label>Título da oportunidade</label><input type="text" style="width:100%" placeholder="Intercâmbio Acadêmico — ..."></div>'+
-    '<div class="campo" style="display:flex;gap:12px;flex-wrap:wrap">'+
-      '<div style="flex:1;min-width:150px"><label>Instituição parceira</label><select style="width:100%"><option>Universidade do Porto</option><option>Universidad de Salamanca</option><option>Trinity College Dublin</option></select></div>'+
-      '<div style="flex:1;min-width:120px"><label>Modalidade</label><select style="width:100%"><option>Intercâmbio</option><option>Dupla titulação</option><option>Pesquisa</option><option>Estágio</option></select></div>'+
-      '<div style="flex:1;min-width:120px"><label>Prazo final</label><input type="text" value="15/12/2026" style="width:100%"></div>'+
-    '</div>'+
-    '<div class="campo"><label>Critérios de elegibilidade desta oportunidade</label><textarea rows="2" style="width:100%">Matrícula ativa · 30% a 70% do curso concluído · Média ≥ 7,0 · Sem reprovações</textarea></div>'+
-    '<div class="campo"><label>Documentos exigidos</label><input type="text" style="width:100%" value="Histórico acadêmico; Carta de motivação; Comprovante de matrícula"></div>'+
-    '<div class="campo"><label>Responsável pela atualização</label><input type="text" style="width:100%" value="Equipe do NEI"></div>'+
-    '<div class="acoes"><button class="b">Publicar</button><button class="b g">Salvar sem publicar</button></div>'+
-    '<div class="aviso" style="margin-bottom:0">Identificação, descrição, modalidade, destino, prazo e responsável pela atualização são obrigatórios antes da publicação (RN-01). Os critérios ficam associados a esta oportunidade e não se aplicam a outros editais (RN-02).</div>'+
-  '</div>';
+   '<div class="campo"><label>Título da oportunidade</label><input type="text" style="width:100%" placeholder="Intercâmbio Acadêmico — ..."></div>'+
+   '<div class="campo" style="display:flex;gap:13px;flex-wrap:wrap">'+
+    '<div style="flex:1;min-width:160px"><label>Instituição parceira</label><select style="width:100%"><option>Universidade do Porto</option><option>Universidad de Salamanca</option><option>Trinity College Dublin</option></select></div>'+
+    '<div style="flex:1;min-width:130px"><label>Modalidade</label><select style="width:100%"><option>Intercâmbio</option><option>Dupla titulação</option><option>Pesquisa</option><option>Estágio</option></select></div>'+
+    '<div style="flex:1;min-width:130px"><label>Prazo final</label><input type="text" value="15/12/2026" style="width:100%"></div></div>'+
+   '<div class="campo"><label>Critérios de elegibilidade desta oportunidade</label><textarea rows="2" style="width:100%">Matrícula ativa · 30% a 70% do curso concluído · Média ≥ 7,0 · Sem reprovações</textarea></div>'+
+   '<div class="campo"><label>Documentos exigidos</label><input type="text" style="width:100%" value="Histórico acadêmico; Carta de motivação; Curriculum Vitae"></div>'+
+   '<div class="campo"><label>Responsável pela atualização</label><input type="text" style="width:100%" value="Equipe do NEI"></div>'+
+   '<div class="acoes"><button class="b">Publicar</button><button class="b g">Salvar sem publicar</button></div>'+
+   '<div class="aviso" style="margin-bottom:0">Identificação, descrição, modalidade, destino, prazo e responsável pela atualização são obrigatórios antes da publicação (RN-01). Os critérios ficam associados a esta oportunidade e não se aplicam a outros editais (RN-02).</div></div>';
 }
 
 function telaRel(){
   var d=[['Portugal',14],['Espanha',8],['Irlanda',6],['Itália',5],['México',4]];
-  return '<span class="cdu">CDU-09 · Consultar relatórios gerenciais</span>'+
-  '<h1>Relatórios gerenciais</h1>'+
-  '<p class="sub">Candidaturas, perfis de interesse e destinos mais procurados (RF-18).</p>'+
+  return '<span class="cdu">CDU-09 · Consultar relatórios gerenciais</span><h1>Relatórios gerenciais</h1>'+
+  '<p class="sub">Candidaturas, perfis de interesse e destinos mais procurados (RF-18). Estrutura espelhada no painel de metas acompanhado pelo NEI.</p>'+
   '<div class="kpi">'+
-    '<div><div class="n">37</div><div class="l">Candidaturas no semestre</div></div>'+
-    '<div><div class="n">9</div><div class="l">Oportunidades publicadas</div></div>'+
-    '<div><div class="n">68%</div><div class="l">Elegíveis na autoavaliação</div></div>'+
-    '<div><div class="n">5</div><div class="l">Países procurados</div></div>'+
-  '</div>'+
-  '<div class="card"><h3 style="margin-top:0;font-size:16px">Destinos mais procurados</h3>'+
-    d.map(function(x){
-      return '<div style="margin-bottom:13px"><div class="linha" style="border:0;padding:0 0 3px"><span>'+x[0]+'</span><b>'+x[1]+' candidaturas</b></div>'+
-      '<div class="barra"><i style="width:'+(x[1]/14*100)+'%"></i></div></div>';
-    }).join('')+
-    '<div class="aviso" style="margin-bottom:0">Os relatórios respeitam permissões e evitam expor dados pessoais desnecessários à finalidade gerencial (RN-16, RNF-10).</div>'+
-  '</div>';
+   '<div><div class="n">37</div><div class="l">Candidaturas no semestre</div></div>'+
+   '<div><div class="n">9</div><div class="l">Oportunidades publicadas</div></div>'+
+   '<div><div class="n">68%</div><div class="l">Elegíveis na autoavaliação</div></div>'+
+   '<div><div class="n">5</div><div class="l">Países procurados</div></div></div>'+
+  '<div class="card"><h3>Destinos mais procurados</h3>'+
+   d.map(function(x){return '<div style="margin-bottom:14px"><div class="linha" style="border:0;padding:0 0 4px"><span>'+x[0]+'</span><b>'+x[1]+' candidaturas</b></div>'+
+    '<div class="barra-dado"><i style="width:'+(x[1]/14*100)+'%"></i></div></div>'}).join('')+
+   '<div class="aviso" style="margin-bottom:0">Os relatórios respeitam permissões e evitam expor dados pessoais desnecessários à finalidade gerencial (RN-16, RNF-10).</div></div>';
 }
 
 function telaMod(){
-  return '<span class="cdu">CDU-18 · Moderar conteúdo colaborativo</span>'+
-  '<h1>Fila de moderação</h1>'+
+  return '<span class="cdu">CDU-18 · Moderar conteúdo colaborativo</span><h1>Fila de moderação</h1>'+
   '<p class="sub">Conteúdo submetido pelos participantes aguardando decisão. Enquanto não houver decisão registrada, permanece indisponível (RN-12, RN-18).</p>'+
-  MOD.map(function(m){
-    return '<div class="card"><div class="linha" style="border:0;padding:0 0 8px"><b>'+m.titulo+'</b><span class="tag">'+m.id+'</span></div>'+
-      '<div class="meta">'+m.tipo+' · '+m.autor+' · submetido em '+m.data+'</div>'+
-      '<div class="acoes"><button class="b">Aprovar e publicar</button><button class="b g">Solicitar ajuste</button>'+
-      '<button class="b g" style="border-color:#B3261E;color:#B3261E">Recusar</button></div></div>';
-  }).join('')+
+  MOD.map(function(m){return '<div class="card">'+
+   '<div class="linha" style="border:0;padding:0 0 9px"><b>'+m.titulo+'</b><span class="tag">'+m.id+'</span></div>'+
+   '<div class="meta">'+m.tipo+' · '+m.autor+' · submetido em '+m.data+'</div>'+
+   '<div class="acoes"><button class="b">Aprovar e publicar</button><button class="b g">Solicitar ajuste</button>'+
+   '<button class="b g" style="border-color:#B3261E;color:#B3261E">Recusar</button></div></div>'}).join('')+
   '<div class="aviso">A decisão registra responsável e data/hora, e o autor é notificado (CDU-08). Os critérios de recusa e o prazo máximo de análise permanecem a definir na especificação (PQ-07).</div>';
 }
 
-var MAPA = {
-  '': telaVagas, 'login': telaLogin, 'candidaturas': telaCands, 'portfolio': telaPortfolio,
-  'preparacao': telaPrep, 'colaborativo': telaColab, 'enviada': telaEnviada,
-  'nei': telaNei, 'nei-analise': telaAnalise, 'nei-oportunidade': telaNeiOp,
-  'nei-relatorios': telaRel, 'nei-moderacao': telaMod
-};
+var MAPA={'':telaVagas,'login':telaLogin,'candidaturas':telaCands,'portfolio':telaPortfolio,
+ 'preparacao':telaPrep,'colaborativo':telaColab,'enviada':telaEnviada,'nei':telaNei,
+ 'nei-analise':telaAnalise,'nei-oportunidade':telaNeiOp,'nei-relatorios':telaRel,'nei-moderacao':telaMod};
 
 function render(){
-  var r = rota(), h;
-  if(r.indexOf('vaga/')===0) h = telaVaga(r.split('/')[1]);
-  else if(r.indexOf('autoavaliacao/')===0) h = telaAuto(r.split('/')[1]);
-  else if(r.indexOf('candidatura/')===0) h = telaCand(r.split('/')[1]);
-  else h = (MAPA[r]||telaVagas)();
-  if(r.indexOf('nei')===0 && perfil!=='nei') setPerfilSilencioso('nei');
-  document.getElementById('tela').innerHTML = h;
-  menu();
-  window.scrollTo(0,0);
+  var r=rota(), h;
+  if(r.indexOf('vaga/')===0) h=telaVaga(r.split('/')[1]);
+  else if(r.indexOf('autoavaliacao/')===0) h=telaAuto(r.split('/')[1]);
+  else if(r.indexOf('candidatura/')===0) h=telaCand(r.split('/')[1]);
+  else h=(MAPA[r]||telaVagas)();
+  if(r.indexOf('nei')===0&&perfil!=='nei'){
+    perfil='nei';
+    document.getElementById('pEst').className='';
+    document.getElementById('pNei').className='on';
+  }
+  document.getElementById('tela').innerHTML=h;
+  menu(); window.scrollTo(0,0);
 }
-function setPerfilSilencioso(p){
-  perfil=p;
-  document.getElementById('pEst').className = p==='estudante'?'on':'';
-  document.getElementById('pNei').className = p==='nei'?'on':'';
-}
-window.addEventListener('hashchange', render);
+window.addEventListener('hashchange',render);
 render();
 </script>
 </body>

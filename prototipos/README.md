@@ -47,6 +47,27 @@ Wireframes de baixa fidelidade, elaborados antes do protótipo navegável para d
 | [Painel e análise — NEI](wireframes/05-painel-e-analise-nei.svg) | CDU-07, CDU-08 | RF-11, RF-12, RF-13 · RN-08, RN-10, RN-11 |
 | [Moderação de conteúdo](wireframes/06-moderacao-de-conteudo.svg) | CDU-18 | RF-24 · RN-12, RN-18 |
 
+## Identidade visual
+
+A paleta e a tipografia reproduzem as do site da Diretoria de Relações Internacionais / NEI da Unifor (`unifor.br/dri/inicial`):
+
+| Cor | Hex | Uso no protótipo |
+|---|---|---|
+| Azul institucional | `#033DC3` | Cabeçalho e barra de navegação |
+| Navy | `#141C69` | Pílula do menu, cartões de indicadores, rodapé |
+| Azul claro | `#3A97FC` | Destaques, barras de dados e borda superior dos cartões |
+| Laranja | `#C2670B` | Ação principal, mesmo papel do único botão de ação do site |
+
+Tipografia: **Open Sans**, nos pesos 400, 600, 700 e 800 — a mesma do site institucional.
+
+O cabeçalho usa o logotipo oficial da Unifor na versão horizontal negativa, própria para fundo escuro, embutido no HTML a partir do arquivo em [`marca/unifor-logo-horizontal-negative.svg`](marca/unifor-logo-horizontal-negative.svg). Ao lado dele ficam a marca do ConectaGlobal e a identificação do Núcleo de Estratégias Internacionais.
+
+Uma diferença deliberada em relação ao site: no site o azul ocupa o fundo de toda a página. Num sistema de uso contínuo isso reduz a legibilidade e elimina a hierarquia visual, porque nada se destaca quando tudo é azul. Aqui o azul institucional fica na moldura (cabeçalho, navegação e rodapé) e a área de trabalho usa fundo claro, preservando a identidade sem prejudicar a leitura.
+
+O painel de indicadores do CDU-09 reproduz a estrutura do painel **METAS** acompanhado pelo NEI: número grande com rótulo descritivo abaixo.
+
+As situações de candidatura usam cor, ponto e palavra ao mesmo tempo, para não depender apenas de cor na identificação do estado.
+
 ## Observações
 
 Protótipo de baixa fidelidade, com dados fictícios, sem servidor, sem persistência e sem autenticação real. Destina-se a validar fluxo e estrutura de informação, não aparência final nem desempenho.
