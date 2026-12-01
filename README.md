@@ -6,6 +6,8 @@ Proposta de sistema web/mobile para apoiar a gestão da mobilidade acadêmica in
 
 🔗 **Protótipo navegável:** <https://claude.ai/artifact/YWu2SeGgJhB7pZkKEp7Lqm>
 
+📽️ **Pitch (slides da apresentação final):** [pitch.pdf](pitch.pdf)
+
 ---
 
 ## Artefatos
@@ -109,7 +111,7 @@ O documento de propostas afirma que as descrições "não constituem requisitos 
 |---|---|---|
 | M1 — Elicitação e UML | Visão, stakeholders, elicitação, requisitos, regras, backlog e UML (casos de uso, componentes, implantação) | Entregue |
 | M2 — Especificação e Protótipo | SRS (IEEE 830), revisão de consistência UML × requisitos, wireframes e protótipo navegável | Entregue |
-| M3 — Pitch | Slides e apresentação final | Em andamento |
+| M3 — Pitch | Slides e apresentação final ([pitch.pdf](pitch.pdf)) | Entregue |
 
 ## Equipe
 
