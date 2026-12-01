@@ -6,6 +6,7 @@
 |---|---|---|---|
 | 26/11/2026 | 1.1 | Reorganização pelas categorias do template LAPIS; métricas não confirmadas marcadas como pendentes. | Equipe do projeto |
 | 26/11/2026 | 1.2 | Recuperação do requisito de internacionalização (idioma da interface), que existia na versão anterior e não havia sido transposto, e inclusão do requisito de gestão de sessão associado a RF-21. | Equipe do projeto |
+| 30/11/2026 | 1.3 | Alinhamento com o template LAPIS: subseções 2.1 a 2.3 e 3.1 a 3.3 criadas, internacionalização realocada para 1.6 e checklist reescrito nas subseções 4.1 a 4.4. | Equipe do projeto |
 
 Os requisitos abaixo seguem a organização do template LAPIS. Quando não há meta técnica definida nos documentos-base, o critério permanece como **A definir na P2**, em vez de receber um número inventado.
 
@@ -56,6 +57,10 @@ Os requisitos abaixo seguem a organização do template LAPIS. Quando não há m
 | RNF-13 | Inclusividade | A interface deve considerar WCAG 2.2 nível AA como referência de acessibilidade; verificar contraste, navegação por teclado, textos alternativos e estrutura semântica. |
 | RNF-14 | Operabilidade | As funções principais devem estar organizadas por perfil e módulo, com mensagens claras de sucesso, erro e pendência; verificar nos fluxos do protótipo. |
 | RNF-15 | Responsividade | As telas devem manter legibilidade e operação em desktop e dispositivos móveis; verificar em resoluções representativas. |
+| RNF-28 | Internacionalização | A interface e os conteúdos informativos devem ser preparados para disponibilização em mais de um idioma, no mínimo português e inglês, sem exigir reescrita das telas; verificar pela externalização dos rótulos e pela existência de um mecanismo de seleção de idioma. |
+| RNF-29 | Localização de dados | Datas, prazos e valores monetários devem ser apresentados em formato compatível com o idioma selecionado; verificar nas telas de oportunidades e candidaturas. |
+
+> AT-05 (estudante estrangeiro recebido) é ator da solução e CDU-13 destina-se a estudantes recebidos. Uma interface exclusivamente em português tornaria esse caso de uso inoperante, o que torna a internacionalização parte da capacidade de interação da solução.
 
 ### 1.7 Manutenibilidade
 
@@ -70,15 +75,6 @@ Os requisitos abaixo seguem a organização do template LAPIS. Quando não há m
 |---|---|---|
 | RNF-18 | Interoperabilidade | Nenhuma integração externa está confirmada nesta versão. Qualquer integração futura deverá definir autorização, contrato, dados e tratamento de falhas antes de ser especificada. |
 
-### 1.8.1 Internacionalização
-
-| ID | Categoria | Requisito e critério de verificação |
-|---|---|---|
-| RNF-28 | Internacionalização | A interface e os conteúdos informativos devem ser preparados para disponibilização em mais de um idioma, no mínimo português e inglês, sem exigir reescrita das telas; verificar pela externalização dos rótulos e pela existência de um mecanismo de seleção de idioma. |
-| RNF-29 | Localização de dados | Datas, prazos e valores monetários devem ser apresentados em formato compatível com o idioma selecionado; verificar nas telas de oportunidades e candidaturas. |
-
-> Justificativa: AT-05 (estudante estrangeiro recebido) é ator da solução e CDU-13 destina-se a incoming students. Uma interface exclusivamente em português tornaria esse caso de uso inoperante na prática. Requisito já previsto na versão anterior deste documento e aqui recuperado.
-
 ### 1.9 Segurança operacional
 
 Não se aplica ao escopo acadêmico atual: o sistema não controla equipamentos físicos nem processos operacionais de risco. Reavaliar se o escopo mudar.
@@ -92,29 +88,84 @@ Não se aplica ao escopo acadêmico atual: o sistema não controla equipamentos 
 
 ## 2. Requisitos Externos
 
-| ID | Categoria | Requisito |
+Derivados de fatores externos à solução e ao seu processo de desenvolvimento.
+
+### 2.1. Ético
+
+| ID | Categoria | Requisito e critério de verificação |
 |---|---|---|
-| RNF-21 | Legislativo | O tratamento de dados pessoais deve observar a Lei Geral de Proteção de Dados Pessoais (LGPD), conforme aplicabilidade ao sistema e sua operação. |
-| RNF-22 | Ético | Relatos, fórum, mentoria e interações devem respeitar privacidade, respeito entre participantes e regras de moderação a especificar. |
-| RNF-23 | Regulatório | Outras exigências institucionais ou regulatórias aplicáveis devem ser levantadas com os responsáveis; atualmente A definir. |
+| RNF-22 | Ético | Relatos, fórum, mentoria e interações devem respeitar privacidade e convivência entre participantes, sob as regras de moderação de RN-12 e RN-18; verificar pela existência de decisão registrada antes de cada publicação. |
+
+### 2.2. Regulatório
+
+| ID | Categoria | Requisito e critério de verificação |
+|---|---|---|
+| RNF-23 | Regulatório | Exigências institucionais ou regulatórias aplicáveis à mobilidade acadêmica devem ser levantadas com os responsáveis antes da implementação; atualmente A definir. |
+
+### 2.3. Legislativo
+
+| ID | Categoria | Requisito e critério de verificação |
+|---|---|---|
+| RNF-21 | Legislativo | O tratamento de dados pessoais deve observar a Lei Geral de Proteção de Dados Pessoais (LGPD), conforme aplicabilidade ao sistema e à sua operação; verificar pelas restrições de acesso de RN-13, RN-15 e RN-16 e pelos requisitos de privacidade da seção 1.5. |
+
 
 ## 3. Requisitos Organizacionais
 
-| ID | Categoria | Requisito |
+Derivados de políticas e procedimentos do cliente e do fornecedor.
+
+### 3.1. Ambientais
+
+| ID | Categoria | Requisito e critério de verificação |
 |---|---|---|
-| RNF-24 | Desenvolvimento | Os artefatos de requisitos devem manter versionamento e rastreabilidade no repositório do projeto. |
-| RNF-25 | Operacionais | Perfis e permissões devem ser definidos antes da implementação de operações administrativas. |
-| RNF-26 | Ambientais | O ambiente real de hospedagem e implantação não foi definido nesta etapa acadêmica. |
+| RNF-26 | Ambientais | O ambiente real de hospedagem e implantação não foi definido nesta etapa acadêmica. Enquanto não houver definição, as metas numéricas de RNF-01, RNF-02 e RNF-06 permanecem em aberto. |
 
-## 4. Checklist de validação LAPIS
+### 3.2. Operacionais
 
-- [x] Histórico de versões preenchido.
-- [x] Categorias de produto, externas e organizacionais consideradas.
-- [x] Requisitos identificados e relacionados ao escopo.
+| ID | Categoria | Requisito e critério de verificação |
+|---|---|---|
+| RNF-25 | Operacionais | Perfis e permissões devem estar definidos antes da implementação de operações administrativas; verificar pela correspondência entre os perfis de RN-13 e as funções de CDU-14 e CDU-15. |
+
+### 3.3. Desenvolvimento
+
+| ID | Categoria | Requisito e critério de verificação |
+|---|---|---|
+| RNF-24 | Desenvolvimento | Os artefatos de requisitos devem manter versionamento e rastreabilidade no repositório do projeto; verificar pelo histórico de versões de cada artefato e pelas matrizes de `docs/12-revisao-consistencia.md`. |
+
+
+## 4. Checklist de Validação do Artefato (RNF)
+
+### 4.1. Estrutura e escopo
+
+- [x] O documento possui histórico de versões preenchido.
+- [x] O escopo da solução está claro no documento.
+- [x] Há requisitos registrados nas seções aplicáveis (produto, externos e organizacionais).
+- [x] Requisitos ainda sem definição estão explicitamente marcados como "A definir", em vez de arbitrados.
+
+### 4.2. Qualidade dos requisitos
+
+- [x] Cada requisito está escrito de forma objetiva e acompanhado de critério de verificação.
+- [ ] Cada requisito possui critério mensurável — pendente em RNF-01, RNF-02 e RNF-06, que dependem da definição do ambiente (RNF-26).
+- [x] Termos sem métrica confirmada estão marcados como "A definir", em vez de descritos como "rápido" ou "seguro".
+- [x] Requisitos duplicados ou conflitantes foram eliminados.
+
+### 4.3. Conformidade e rastreabilidade
+
+- [x] Requisitos regulatórios e legais relevantes foram registrados (RNF-21, RNF-23).
+- [x] Requisitos de privacidade e segurança foram contemplados (seções 1.4 e 1.5).
+- [x] Os requisitos estão alinhados com a visão da demanda, o glossário e os casos de uso.
+- [x] Existe rastreabilidade dos requisitos para fontes de negócio, norma ou decisão técnica.
+
+### 4.4. Prontidão para uso
+
+- [ ] Os requisitos podem ser usados como base para implementação e testes — depende das metas numéricas em aberto.
+- [x] Há insumos suficientes para criar critérios de aceitação dos requisitos já mensuráveis.
+- [x] O documento foi revisado por pares da equipe.
+- [ ] A versão está pronta para aprovação institucional — depende de validação com os responsáveis.
+
+### 4.5. Pendências registradas
+
 - [ ] Metas numéricas de desempenho e disponibilidade definidas.
-- [ ] Política institucional de retenção e tratamento confirmada.
+- [ ] Política institucional de retenção e tratamento de dados confirmada.
 - [ ] Ambiente real de implantação definido.
-- [x] Integrações não confirmadas não foram tratadas como existentes.
-- [x] Necessidade de internacionalização considerada em função do ator AT-05.
-- [ ] Idiomas obrigatórios confirmados com os responsáveis institucionais.
+- [ ] Idiomas obrigatórios da interface confirmados com os responsáveis (PQ-08).
 - [ ] Revisão e validação pelas partes interessadas realizada.

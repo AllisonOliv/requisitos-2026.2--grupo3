@@ -52,7 +52,7 @@ Registrar as fontes consultadas, evidências documentais, técnicas de elicitaç
 | EV-12 | Que as próprias fontes reconhecem lacunas sobre critérios, responsabilidades e integração. | Qualquer definição desses pontos, que seguem como questões abertas. |
 | EV-13 | Que a documentação-base esperava automatizar a verificação de elegibilidade e apoiar a análise das candidaturas. | Que essa automação seja decisão oficial de seleção. O projeto decidiu tratar a autoavaliação como indicativa (DP-03, RN-04) e manter fora de escopo a decisão exclusivamente algorítmica; esta é uma divergência deliberada em relação a AD-01, registrada como decisão. |
 | EV-16 | Que o escopo de modelagem previsto na documentação-base é mais amplo do que o conjunto entregue até aqui. | Que os diagramas ausentes sejam dispensáveis: Classes, Sequência e Estados constam de AD-01 e não foram elaborados. |
-| EV-17 | Que delimitar o escopo é parte avaliada do trabalho. | Que o recorte adotado esteja validado: a manutenção dos quatro módulos de AD-01 sobre o recorte do Tema 3 de AD-02 é decisão da equipe (DP-01, DP-07).
+| EV-17 | Que delimitar o escopo é parte avaliada do trabalho. | Que o recorte adotado esteja validado: a manutenção dos quatro módulos de AD-01 sobre o recorte do Tema 3 de AD-02 é decisão da equipe (DP-01, DP-07). |
 
 ## 4. Técnicas de elicitação e situação
 

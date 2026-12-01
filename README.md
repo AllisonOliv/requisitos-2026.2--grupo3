@@ -4,9 +4,11 @@ Projeto acadêmico da disciplina **Requisitos e Modelagem de Sistemas** — Univ
 
 Proposta de sistema web/mobile para apoiar a gestão da mobilidade acadêmica internacional, alinhada às diretrizes do Núcleo de Estratégias Internacionais (NEI) da Unifor. Tema escolhido: **Gestão de Oportunidades Internacionais** (Tema 3 do documento de propostas).
 
+🔗 **Protótipo navegável:** <https://claude.ai/artifact/YWu2SeGgJhB7pZkKEp7Lqm>
+
 ---
 
-## Artefatos de requisitos
+## Artefatos
 
 | # | Artefato | Arquivo |
 |---|---|---|
@@ -20,7 +22,10 @@ Proposta de sistema web/mobile para apoiar a gestão da mobilidade acadêmica in
 | 08 | Casos de uso — índice e especificações por módulo | [docs/08-casos-de-uso.md](docs/08-casos-de-uso.md) · [docs/casos-de-uso/](docs/casos-de-uso/README.md) |
 | 09 | Glossário | [docs/09-glossario.md](docs/09-glossario.md) |
 | 10 | Fontes, premissas e decisões | [docs/10-fontes-e-decisoes.md](docs/10-fontes-e-decisoes.md) |
+| 11 | **SRS — padrão IEEE 830** | [docs/11-srs-ieee830.md](docs/11-srs-ieee830.md) |
+| 12 | **Revisão de consistência — UML × requisitos** | [docs/12-revisao-consistencia.md](docs/12-revisao-consistencia.md) |
 | — | Diagramas UML | [uml/diagramas.md](uml/diagramas.md) |
+| — | Wireframes e protótipo navegável | [prototipos/](prototipos/README.md) |
 
 ## Diagramas UML
 
@@ -35,6 +40,20 @@ Todos em SVG (visualização direta no GitHub), PNG (`uml/png/`, para slides) e 
 
 Os identificadores dos diagramas são os mesmos dos casos de uso (CDU-01 a CDU-18), permitindo rastrear cada elemento até o requisito funcional e a regra de negócio correspondentes.
 
+## Números do projeto
+
+| Artefato | Quantidade |
+|---|---|
+| Partes interessadas / atores | 8 / 7 |
+| Necessidades (NEC) / funcionalidades (F) | 9 / 19 |
+| Requisitos funcionais (RF) | 24 |
+| Requisitos não funcionais (RNF) | 29 |
+| Regras de negócio (RN) | 20 |
+| Histórias de usuário (US) | 22 |
+| Casos de uso (CDU) | 18 |
+| Diagramas UML | 6 |
+| Telas do protótipo navegável | 13 |
+
 ---
 
 ## Rastreabilidade
@@ -48,7 +67,7 @@ Evidência documental (EV)  →  Necessidade (NEC)  →  Funcionalidade (F)
                                     ↘  História de usuário (US)
 ```
 
-As matrizes estão em [docs/03-analise-documental-e-elicitacao.md](docs/03-analise-documental-e-elicitacao.md) (seção 9) e nas colunas de referência de cada artefato.
+A verificação dessa cadeia está em [docs/12-revisao-consistencia.md](docs/12-revisao-consistencia.md): onze regras objetivas aplicadas sobre todos os artefatos, sem inconsistências remanescentes.
 
 ---
 
@@ -56,7 +75,7 @@ As matrizes estão em [docs/03-analise-documental-e-elicitacao.md](docs/03-anali
 
 Os artefatos seguem o processo e os templates do repositório LAPIS: <https://github.com/marcelobezerra-dotcom/Lapis-unifor>
 
-A Visão da Demanda segue as 12 seções do template LAPIS v2.1. Casos de uso, regras de negócio, requisitos não funcionais e glossário seguem as estruturas correspondentes. Os casos de uso são organizados por módulo, como no exemplo SINAIZ do repositório LAPIS. Backlog e UML são artefatos complementares e mantêm rastreabilidade com os requisitos.
+A Visão da Demanda segue as 12 seções do template LAPIS v2.1. Casos de uso, regras de negócio, requisitos não funcionais e glossário seguem as estruturas correspondentes. Os casos de uso são organizados por módulo, como no exemplo SINAIZ do repositório LAPIS. A SRS segue o padrão IEEE 830-1998, com os requisitos detalhados organizados por caso de uso.
 
 ## Escopo
 
@@ -80,7 +99,7 @@ O documento de propostas afirma que as descrições "não constituem requisitos 
 - Informações não confirmadas permanecem como hipótese, pendência ou "A definir".
 - Não são declaradas entrevistas, validações institucionais, aprovações ou integrações não realizadas.
 
-Conforme orientação informada para a etapa, entrevistas com stakeholders não foram exigidas; os roteiros estão preparados e registrados, sem resultados fictícios.
+> **Sobre as entrevistas:** conforme orientação informada para esta etapa, entrevistas com stakeholders não foram exigidas, e a elicitação foi feita por análise documental. Os **roteiros** estão elaborados e registrados na [seção 7 do documento 03](docs/03-analise-documental-e-elicitacao.md), prontos para aplicação. Não há resultados de entrevistas porque nenhuma entrevista foi realizada — o projeto não apresenta resultados fictícios.
 
 ---
 
@@ -89,7 +108,7 @@ Conforme orientação informada para a etapa, entrevistas com stakeholders não 
 | Sprint | Entrega | Situação |
 |---|---|---|
 | M1 — Elicitação e UML | Visão, stakeholders, elicitação, requisitos, regras, backlog e UML (casos de uso, componentes, implantação) | Entregue |
-| M2 — Especificação e Protótipo | SRS (IEEE 830), revisão de consistência UML × requisitos, wireframes e protótipo navegável | Em andamento |
+| M2 — Especificação e Protótipo | SRS (IEEE 830), revisão de consistência UML × requisitos, wireframes e protótipo navegável | Entregue |
 | M3 — Pitch | Slides e apresentação final | Em andamento |
 
 ## Equipe

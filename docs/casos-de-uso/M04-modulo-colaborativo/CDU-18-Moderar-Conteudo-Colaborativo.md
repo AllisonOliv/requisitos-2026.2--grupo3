@@ -1,6 +1,16 @@
-# CDU-18 — Moderar Conteúdo Colaborativo
+# Especificação de Requisitos Funcionais
 
-> Módulo: M04 — Módulo Colaborativo · Projeto ConectaGlobal · Template de caso de uso LAPIS (16 seções).
+## Caso de Uso (CDU) — ConectaGlobal
+
+**CDU-18 — Moderar Conteúdo Colaborativo** · Módulo: M04 — Módulo Colaborativo
+
+## Histórico de Versões
+
+| Data | Versão | Descrição | Autor |
+| --- | --- | --- | --- |
+| 26/11/2026 | 1.0 | Criação do caso de uso CDU-18 para cobrir requisito funcional sem caso de uso correspondente. | Equipe do projeto |
+
+---
 
 ### 1. Nome do Caso de Uso
 Moderar Conteúdo Colaborativo.
@@ -62,10 +72,46 @@ Relaciona RF-24; RN-12, RN-18. Este caso de uso existe porque RN-12 exige modera
 ### 15. Referências
 NEC-09; F-19; EV-06; RNF-22.
 
-### 16. Checklist de Validação
-- [x] Nome iniciado por verbo no infinitivo.
-- [x] Objetivo único e claro.
-- [x] Ator primário identificado.
-- [x] Fluxo principal, alternativas e exceções descritos.
+### 16. Checklist de Validação do Artefato (CDU)
+
+#### 16.1 Estrutura mínima
+
+- [x] Nome do caso de uso iniciado com verbo no infinitivo.
+- [x] Objetivo claro, direto e com foco em um objetivo principal.
+- [x] Tipo do caso de uso informado (concreto/abstrato).
+- [x] Atores primário e secundários identificados corretamente.
+- [x] Precondições registradas (ou seção marcada como "Não se aplica").
+- [x] Fluxo principal completo e coerente com o objetivo.
+- [x] Fluxos alternativos e de exceção definidos.
+- [x] Pós-condições registradas.
+- [x] Requisitos não funcionais específicos do CDU registrados.
+- [x] Pontos de extensão identificados, quando existirem.
+- [x] Frequência de utilização estimada.
+
+#### 16.2 Qualidade da especificação
+
+- [x] Passos escritos com linguagem simples e objetiva.
+- [x] Ações descritas com verbos no presente do indicativo (3ª pessoa).
+- [x] Alternância entre ação do ator e ação da solução está clara.
+- [x] Termos sem definição confirmada estão marcados como "A definir", em vez de arbitrados.
+- [x] Regras de negócio referenciadas nas observações.
+
+#### 16.3 Consistência e rastreabilidade
+
+- [x] Pontos de entrada e saída dos fluxos alternativos estão explícitos.
+- [x] Fluxos de exceção estão vinculados aos passos corretos da solução.
+- [x] Referências internas entre passos (retorna/segue para) estão corretas.
+- [ ] Interface visual coerente com o fluxo descrito — telas em `prototipos/`, vínculo por tela a formalizar.
+- [x] Referências para visão da demanda, glossário e RNF estão atualizadas.
+
+#### 16.4 Revisão final
+
+- [x] Não há contradições entre seções do artefato — verificado em `docs/12-revisao-consistencia.md`.
+- [x] Links internos e externos foram validados.
+- [x] Documento revisado por pares da equipe.
+- [ ] Artefato pronto para uso em desenvolvimento e testes — depende das pendências listadas abaixo.
+
+#### 16.5 Pendências registradas
+
 - [ ] Critérios de recusa e prazo de análise definidos na SRS.
 - [ ] Interface visual vinculada ao protótipo.
